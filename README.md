@@ -7,10 +7,23 @@ flight model that runs in JSBSim and FlightGear.
 I'm a mechanical engineering student, and I wanted one project where I could
 follow the whole chain myself: pick a target speed, choose an airfoil, find a
 trim point, prove the static margin, build the CAD, and check the result in a
-flight simulator before printing anything. A flying wing is a good test case:
-one wing, two elevons, no tail, so every decision shows up in the CG and the
-trim. Another goal was to build a technical project that would be hard for one
+flight simulator before printing anything.
+
+A flying wing is a good test case: one wing, two elevons, no tail, so every
+decision shows up in the CG and the trim. The mission is a hand-launch,
+belly-landing wing for line-of-sight and light FPV flying, printed in 23 parts
+on a desktop printer.
+
+An earlier design (FW-V4) had an audit that found four mirroring errors and a
+hinge that collided with the wing. FW-1 starts from clean geometry, and those
+lessons are now checks in [`cad/fw1_validate.py`](cad/fw1_validate.py).
+
+Another goal was to build a technical project that would be hard for one
 person to do alone, putting my AI skills on top of my own knowledge.
+
+I think a mechanical engineer has to adapt to the age and the future, and for
+me that means developing AI skills as part of the job. This project is where I
+try both at the same time.
 
 The repo has about 14,500 lines of Python for the sizing sweeps, XFOIL runs,
 CAD and flight model, in a long loop of small experiments. I used Claude Code
