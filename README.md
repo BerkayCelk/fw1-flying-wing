@@ -9,7 +9,8 @@ follow the whole chain myself: pick a target speed, choose an airfoil, find a
 trim point, prove the static margin, build the CAD, and check the result in a
 flight simulator before printing anything. A flying wing is a good test case:
 one wing, two elevons, no tail, so every decision shows up in the CG and the
-trim.
+trim. I also wanted to see how far one person can get with the right AI
+tools: this is the kind of project that is hard to finish alone.
 
 The repo has about 14,500 lines of Python for the sizing sweeps, XFOIL runs,
 CAD and flight model, in a long loop of small experiments. I used Claude Code
