@@ -113,13 +113,6 @@ tools/freecadcmd cad/fw1_validate.py           # full CAD check, takes over 10 m
 
 The report, parts list, assembly guide and FlightGear guide are in Turkish.
 
-## AI use
-
-I used Claude Code as a coding assistant. I set the goals and constraints;
-Claude wrote most of the analysis and CAD scripts and ran the checks. Every
-design choice is logged in [`docs/DECISIONS.md`](docs/DECISIONS.md), and the
-scripts are all here, so every number can be re-run.
-
 ## License
 
 [MIT](LICENSE). Airfoil coordinates come from the UIUC database bundled with
