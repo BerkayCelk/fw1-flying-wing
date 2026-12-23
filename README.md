@@ -55,6 +55,27 @@ measurement.
 
 ![FW-1 rendered from the CAD model](docs/hero.png)
 
+## Bill of materials
+
+| Item | Model | Qty | Mass |
+|---|---|---|---|
+| Motor | SunnySky X2212 V3 980KV | 1 | 57 g |
+| ESC | Hobbywing Skywalker 30A V2 | 1 | 33 g |
+| Servos | EMAX ES08MA II | 2 | 24 g |
+| Flight controller | Matek F405-WTE | 1 | 22 g |
+| GPS | Matek M10Q-5883 | 1 | 8 g |
+| FPV camera | Caddx Ratel 2 | 1 | 5.9 g |
+| Battery | Gens ace 3S 2200 mAh 25C | 1 | 172 g |
+
+The table adds up to 322 g. Printed parts: 23 (20 LW-PLA, 3 PETG), 433 g.
+Carbon tube and pins: 57 g (Ø8×6 spar, Ø4 and Ø2/Ø3 pins). The last 90 g is
+allowance: wiring, connectors, glue, the VTX + antenna (10 g, model not chosen
+yet) and the propeller (20 g). Total: 902 g.
+
+Full list with cut lengths and print notes: [`docs/BOM.md`](docs/BOM.md)
+(Turkish). Print orientation and fit per part:
+[`export/PRINT_TABLE.md`](export/PRINT_TABLE.md).
+
 ## How it was designed
 
 1. **Sizing.** Compared 180 planforms on stall speed, endurance, Reynolds number
