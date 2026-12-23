@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<!--
+  FW-1 - FlightGear 2024.1 aircraft definition (airframe side).
+  The FDM, including the thrust and torque tables, lives in sim/FW1/FW1.xml
+  (JSBSim).  This file ties the FDM, the 3D model and
+  the views together.  Start in the air with the options in sim/fly.sh, e.g.
+      airport EGKL, runway 06, in-air, altitude 50 ft, vc 25 kt, noon
+  (altitude in ft, vc in knots; 25 kt = 12.9 m/s, 50 ft = 15 m).
+-->
+<PropertyList>
+  <sim>
+    <description>FW-1 3D-printed flying wing</description>
+    <long-description>1.4 m span 3D-printed (LW-PLA) swept flying wing, twin elevons, two wingtip fins, single 9x6 pusher prop, belly landing. Design study: not built or flown yet. The FDM uses AVL derivatives and CAD mass properties; propulsion is an estimate.</long-description>
+    <author>FW-1 project (Berkay)</author>
+    <status>alpha</status>
+    <aircraft-version>0.1</aircraft-version>
+    <minimum-fg-version>2024.1</minimum-fg-version>
+
+    <!-- FlightGear 2024.1 registers the JSBSim FDM under the name "jsb"
+         (see Aircraft/c172p/c172p-main.xml); "jsbsim" is rejected with
+         "Unrecognized flight model". -->
+    <flight-model>jsb</flight-model>
+    <aero>FW1</aero>
+
+    <model>
+      <path>Aircraft/FW1/Models/FW1.xml</path>
+      <livery/>
+    </model>
+
+    <panel>
+      <visibility type="bool">false</visibility>
+    </panel>
+
+    <!-- View 0: chase view (same parameters as FG's default Chase View).
+         Cockpitless aircraft start in view 0, so the chase view is first;
+         press "v" to cycle to the nose camera below. -->
+    <view n="0">
+      <name>Chase View</name>
+      <type>lookat</type>
+      <config>
+        <from-model type="bool">false</from-model>
+        <at-model type="bool">true</at-model>
+        <eye-pitch-deg-path>/orientation/pitch-deg</eye-pitch-deg-path>
+        <eye-roll-deg-path>/orientation/roll-deg</eye-roll-deg-path>
+        <eye-heading-deg-path>/orientation/true-heading-deg</eye-heading-deg-path>
+        <at-model-roll-damping type="double">1.8</at-model-roll-damping>
+        <at-model-pitch-damping type="double">1.8</at-model-pitch-damping>
+        <at-model-heading-damping type="double">1.8</at-model-heading-damping>
+        <default-field-of-view-deg type="double">55.0</default-field-of-view-deg>
+        <x-offset-m type="double">0.0</x-offset-m>
+        <y-offset-m type="double">5.0</y-offset-m>
+        <z-offset-m alias="/sim/chase-distance-m"/>
+      </config>
+    </view>
+
+    <!-- View 1: FPV camera in the nose pod (no cockpit). -->
+    <view n="1">
+      <name>FW-1 FPV</name>
+      <type>lookfrom</type>
+      <internal type="bool">false</internal>
+      <config>
+        <from-model type="bool">true</from-model>
+        <from-model-idx type="int">0</from-model-idx>
+        <!-- x/y/z relative to the JSBSim CG, metres; CAD camera is at
+             x=-0.06, y=0, z=-0.012 and CG at x=0.19568 -->
+        <x-offset-m type="double">-0.2557</x-offset-m>
+        <y-offset-m type="double">0.0</y-offset-m>
+        <z-offset-m type="double">-0.0136</z-offset-m>
+        <default-pitch-deg type="double">-5.0</default-pitch-deg>
+        <default-heading-deg type="double">0.0</default-heading-deg>
+        <default-field-of-view-deg type="double">80.0</default-field-of-view-deg>
+      </config>
+    </view>
+
+    <current-view>
+      <view-number type="int">0</view-number>
+    </current-view>
+
+    <startup>
+      <splash-screen>
+        <icon type="bool">false</icon>
+      </splash-screen>
+    </startup>
+
+    <!-- Not a real ICAO type: FW1 marks it as a light homebuilt-style aircraft. -->
+    <aircraft>
+      <icao>
+        <type type="string">FW1</type>
+        <wake-turbulence-category>L</wake-turbulence-category>
+        <equipment type="string">S</equipment>
+        <surveillance type="string">N</surveillance>
+      </icao>
+    </aircraft>
+  </sim>
+
+  <!-- Create one engine control node even though the JSBSim model has no
+       engine (empty <propulsion/>).  FlightGear's controls.nas builds its
+       engine list from the children of /controls/engines, so without this
+       node the throttle keys (PageUp/PageDown) and the throttle axis loop
+       over an empty list and do nothing.  The value here is only a default;
+       the Nasal block below replaces it with the FDM throttle at start. -->
+  <controls>
+    <engines>
+      <engine n="0">
+        <throttle type="double">0.0</throttle>
+      </engine>
+    </engines>
+  </controls>
+
+  <!-- FG ties /controls/engines/engine[n]/throttle to the FCS only for
+       engines that exist in the JSBSim propulsion model.  FW1 has none, so
+       this listener copies the FG throttle control to the FDM property that
+       drives the external-reaction thrust.  At start the control is seeded
+       from the FDM value first, so fly.sh's 0.55 is not overwritten by the
+       0.0 default above. -->
+  <nasal>
+    <FW1>
+      <script><![CDATA[
+        var src = "/controls/engines/engine[0]/throttle";
+        var dst = "/fdm/jsbsim/fcs/throttle-cmd-norm";
+
+        var seeded = 0;
+        var seed = func() {
+            if (seeded) { return 0; }
+            var v = getprop(dst);
+            if (v == nil) { return 1; }   # wait for the FDM property
+            seeded = 1;
+            setprop(src, v);              # start where the FDM starts
+            return 0;
+        };
+        settimer(seed, 0.1);
+
+        # Re-seed whenever the FDM is initialised or reset.
+        setlistener("/sim/signals/fdm-initialized", func {
+            seeded = 0;
+            settimer(seed, 0.0);
+        }, 0, 0);
+
+        # Control -> FDM, in one direction only (no feedback loop).
+        setlistener(src, func(n) {
+            var w = getprop(src);
+            if (w != nil) { setprop(dst, w); }
+        }, 0, 0);
+      ]]></script>
+    </FW1>
+  </nasal>
+</PropertyList>

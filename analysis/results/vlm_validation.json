@@ -1,0 +1,264 @@
+{
+  "metadata": {
+    "solver": "AeroSandbox 4.2.10 VortexLatticeMethod",
+    "wake_alignment": "align_trailing_vortices_with_wind=True (wake along freestream). Chosen because the default (+x wake) drifts with mesh refinement at alpha > 0; sensitivity block records the default-wake results.",
+    "airfoil": "naca0008 (symmetric, zero camber -> flat plate in thin-surface VLM)",
+    "twist_deg": 0.0,
+    "velocity_ms": 14.0,
+    "rho_kgm3": 1.225,
+    "alphas_deg": [
+      0.0,
+      2.0,
+      4.0
+    ],
+    "reference_length": "c_ref = MAC of the planform; moments taken about xyz_ref = root LE (x=0), so x_np is aft of the root LE. x_np = x_ref - dCm/dCL * c_ref.",
+    "main_mesh": {
+      "spanwise_panels": 48,
+      "chordwise_panels": 12
+    },
+    "analytic_cl_alpha": "Helmbold: CLa = 2*pi*A/(2+sqrt(A^2*(1+tan^2(L_c/2))/kappa^2+4)), kappa=1; tan(L_c/2)=tan(L_LE)-(1-lambda)/(A*(1+lambda))",
+    "analytic_x_np": "x_LE,MAC + 0.25*MAC (first-order wing-alone estimate)"
+  },
+  "cases": {
+    "case1_rectangular": {
+      "geometry": {
+        "span_m": 1.2000000000000002,
+        "c_root_m": 0.2,
+        "c_tip_m": 0.2,
+        "taper": 1.0,
+        "sweep_le_deg": 0.0,
+        "area_m2": 0.24000000000000005,
+        "aspect_ratio": 6.000000000000001,
+        "mac_m": 0.2,
+        "y_mac_m": 0.30000000000000004,
+        "x_le_mac_m": 0.0
+      },
+      "analytic": {
+        "CL_alpha_per_rad": 4.528663741470872,
+        "tan_sweep_half_chord": 0.0,
+        "x_np_m": 0.05,
+        "x_np_pct_mac": 25.0
+      },
+      "vlm": {
+        "mesh": {
+          "spanwise_panels": 48,
+          "chordwise_panels": 12
+        },
+        "alpha_deg": [
+          0.0,
+          2.0,
+          4.0
+        ],
+        "CL": [
+          5.199228872583015e-16,
+          0.14994527353059378,
+          0.3039930296448789
+        ],
+        "CD": [
+          -4.925146107720885e-32,
+          0.001199541994736944,
+          0.004940394884583321
+        ],
+        "Cm": [
+          -1.243599126153661e-16,
+          -0.03617922829677832,
+          -0.07391725634751675
+        ],
+        "CL_alpha_per_rad": 4.354379400011714,
+        "dCm_dCL": -0.24316274977620667,
+        "x_np_m": 0.048632549955241335,
+        "x_np_pct_mac": 24.31627497762067
+      },
+      "differences": {
+        "CL_alpha_pct": -3.8484716774876255,
+        "x_np_mm": -1.3674500447586624,
+        "x_np_pct_mac": -0.6837250223793341
+      }
+    },
+    "case2_tapered_swept": {
+      "geometry": {
+        "span_m": 1.2,
+        "c_root_m": 0.26,
+        "c_tip_m": 0.13,
+        "taper": 0.5,
+        "sweep_le_deg": 25.0,
+        "area_m2": 0.23399999999999999,
+        "aspect_ratio": 6.153846153846154,
+        "mac_m": 0.20222222222222222,
+        "y_mac_m": 0.26666666666666666,
+        "x_le_mac_m": 0.12434870884133295
+      },
+      "analytic": {
+        "CL_alpha_per_rad": 4.320199714244414,
+        "tan_sweep_half_chord": 0.41214099148833194,
+        "sweep_half_chord_deg": 22.398566685804504,
+        "x_np_m": 0.1749042643968885,
+        "x_np_pct_mac": 86.4911197567031
+      },
+      "vlm": {
+        "mesh": {
+          "spanwise_panels": 48,
+          "chordwise_panels": 12
+        },
+        "alpha_deg": [
+          0.0,
+          2.0,
+          4.0
+        ],
+        "CL": [
+          5.205659755535606e-16,
+          0.14879853275036675,
+          0.2990149777116263
+        ],
+        "CD": [
+          -4.932881095474382e-32,
+          0.0011839001074862984,
+          0.004790103761137107
+        ],
+        "Cm": [
+          -4.477387451040837e-16,
+          -0.1283404704116254,
+          -0.2584485297126385
+        ],
+        "CL_alpha_per_rad": 4.283074058518635,
+        "dCm_dCL": -0.8643359220976872,
+        "x_np_m": 0.17478793091308784,
+        "x_np_pct_mac": 86.43359220976872
+      },
+      "differences": {
+        "CL_alpha_pct": -0.8593504509379426,
+        "x_np_mm": -0.1163334838006449,
+        "x_np_pct_mac": -0.05752754693439351
+      }
+    }
+  },
+  "mesh_convergence_case2": [
+    {
+      "spanwise_panels": 12,
+      "chordwise_panels": 6,
+      "n_panels": 72,
+      "CL_alpha_per_rad": 4.318523581276194,
+      "CL_alpha_pct_vs_analytic": -0.038797580646416294,
+      "x_np_m": 0.17555475212990526,
+      "x_np_mm": 175.55475212990527,
+      "x_np_pct_mac": 86.81278951478832,
+      "CL_at_alpha_deg": {
+        "0.0": 5.290045615702894e-16,
+        "2.0": 0.1506515697453827,
+        "4.0": 0.30148982127314666
+      }
+    },
+    {
+      "spanwise_panels": 12,
+      "chordwise_panels": 12,
+      "n_panels": 144,
+      "CL_alpha_per_rad": 4.316661930281051,
+      "CL_alpha_pct_vs_analytic": -0.08188936154267543,
+      "x_np_m": 0.17563553500452,
+      "x_np_mm": 175.63553500452,
+      "x_np_pct_mac": 86.85273709014726,
+      "CL_at_alpha_deg": {
+        "0.0": 5.289308385595892e-16,
+        "2.0": 0.15058686562057763,
+        "4.0": 0.3013598535155935
+      }
+    },
+    {
+      "spanwise_panels": 24,
+      "chordwise_panels": 6,
+      "n_panels": 144,
+      "CL_alpha_per_rad": 4.289632922378839,
+      "CL_alpha_pct_vs_analytic": -0.7075319172118694,
+      "x_np_m": 0.17489631295054633,
+      "x_np_mm": 174.89631295054633,
+      "x_np_pct_mac": 86.48718772279763,
+      "CL_at_alpha_deg": {
+        "0.0": 5.235197426646906e-16,
+        "2.0": 0.14929670368001427,
+        "4.0": 0.29947287278982876
+      }
+    },
+    {
+      "spanwise_panels": 24,
+      "chordwise_panels": 12,
+      "n_panels": 288,
+      "CL_alpha_per_rad": 4.28916133718212,
+      "CL_alpha_pct_vs_analytic": -0.7184477365700518,
+      "x_np_m": 0.17498774538005463,
+      "x_np_mm": 174.98774538005463,
+      "x_np_pct_mac": 86.53240156156548,
+      "CL_at_alpha_deg": {
+        "0.0": 5.235423116801544e-16,
+        "2.0": 0.1492664522544599,
+        "4.0": 0.2994399499322831
+      }
+    },
+    {
+      "spanwise_panels": 48,
+      "chordwise_panels": 6,
+      "n_panels": 288,
+      "CL_alpha_per_rad": 4.283017011645308,
+      "CL_alpha_pct_vs_analytic": -0.8606709193676618,
+      "x_np_m": 0.1747321711516885,
+      "x_np_mm": 174.73217115168848,
+      "x_np_pct_mac": 86.40601870138443,
+      "CL_at_alpha_deg": {
+        "0.0": 5.204259170457085e-16,
+        "2.0": 0.1487853230451388,
+        "4.0": 0.29901099508855616
+      }
+    },
+    {
+      "spanwise_panels": 48,
+      "chordwise_panels": 12,
+      "n_panels": 576,
+      "CL_alpha_per_rad": 4.283074058518635,
+      "CL_alpha_pct_vs_analytic": -0.8593504509379426,
+      "x_np_m": 0.17478793091308784,
+      "x_np_mm": 174.78793091308785,
+      "x_np_pct_mac": 86.43359220976872,
+      "CL_at_alpha_deg": {
+        "0.0": 5.205659755535606e-16,
+        "2.0": 0.14879853275036675,
+        "4.0": 0.2990149777116263
+      }
+    }
+  ],
+  "sensitivity_default_wake_alignment": {
+    "case1_rectangular": {
+      "setting": "align_trailing_vortices_with_wind=False (AeroSandbox default)",
+      "CL_alpha_per_rad": 4.237369728558619,
+      "x_np_m": 0.047773972023959076,
+      "x_np_pct_mac": 23.886986011979538
+    },
+    "case2_tapered_swept": {
+      "setting": "align_trailing_vortices_with_wind=False (AeroSandbox default)",
+      "CL_alpha_per_rad": 4.242616222688667,
+      "x_np_m": 0.1736989186495149,
+      "x_np_pct_mac": 85.89506966184803
+    }
+  },
+  "default_wake_mesh_drift_case2": [
+    {
+      "spanwise_panels": 12,
+      "chordwise_panels": 6,
+      "CL_alpha_per_rad": 4.311539785989131,
+      "x_np_mm": 175.07805487294982,
+      "x_np_pct_mac": 86.57706010200816
+    },
+    {
+      "spanwise_panels": 24,
+      "chordwise_panels": 12,
+      "CL_alpha_per_rad": 4.26695389985022,
+      "x_np_mm": 174.18331706445363,
+      "x_np_pct_mac": 86.134607339565
+    },
+    {
+      "spanwise_panels": 48,
+      "chordwise_panels": 12,
+      "CL_alpha_per_rad": 4.242616222688667,
+      "x_np_mm": 173.6989186495149,
+      "x_np_pct_mac": 85.89506966184803
+    }
+  ]
+}

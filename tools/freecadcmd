@@ -1,0 +1,12 @@
+#!/bin/sh
+# Headless FreeCAD 1.1 wrapper: tools/freecadcmd script.py [args]
+# Set FREECAD to the FreeCAD AppImage; without it, freecadcmd from PATH is used.
+if [ -n "${FREECAD:-}" ]; then
+    exec "$FREECAD" freecadcmd "$@"
+elif command -v freecadcmd >/dev/null 2>&1; then
+    exec freecadcmd "$@"
+elif [ -x "$HOME/Applications/FreeCAD_1.1.4.AppImage" ]; then
+    exec "$HOME/Applications/FreeCAD_1.1.4.AppImage" freecadcmd "$@"
+fi
+echo "tools/freecadcmd: FreeCAD not found; set FREECAD=/path/to/FreeCAD.AppImage" >&2
+exit 1

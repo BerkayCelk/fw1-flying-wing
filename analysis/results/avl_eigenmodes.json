@@ -1,0 +1,4251 @@
+{
+  "metadata": {
+    "solver": "AVL 3.40 (Drela/Youngren), static gfortran build",
+    "driver": "analysis/avl_run.py (run_eigenmodes)",
+    "method": "AVL linearised equations of motion about the trimmed level-flight condition: MASS file loaded, MSET applied, OPER C1 trim (alpha -> CL, elevator -> Cm=0), MODE N eigenvalues. The reference point Xref is taken from the mass-file CG (SYSMAT), not cad.x_cg_target_mm. Of the 12 states (u,v,x,w,p,y,q,r,z,the,phi,psi) the four pure integrators x,y,z,psi give zero eigenvalues that EIGSOL drops; 8 eigenvalues remain, i.e. 5 physical modes. Complex pairs are reported once (positive imaginary part); the conjugate partner has the same sigma and -omega. Aerodynamics are quasi-steady (no unsteady/added-mass terms).",
+    "elevation": "AVL's C1 trim leaves the run-case elevation THE = 0, which makes the body x-axis horizontal (flight path gamma = -alpha, a descending path). For level flight the pitch attitude must equal alpha, so the primary results here set THE = trimmed alpha in the MODE 'M' submenu ('E <value>') before N; that yields the r*tan(THE) term in phi_dot and the g*sin(THE) gravity coupling in w_dot. The THE=0 values are kept as *_the0 for comparison. Both variants use the same trim (EXEC does not depend on THE; verified to 1e-4 deg).",
+    "primary_variant": "THE = trimmed alpha (physically correct level flight)",
+    "comparison_variant": "THE = 0 (AVL C1 default; body x-axis horizontal)",
+    "mass_file_format": "analysis/avl/fw1*.mass: Lunit=1 m, Munit=1 kg, Tunit=1 s, g=9.81, rho=1.225; data line order mass x y z Ixx Iyy Izz Ixy Ixz Iyz where Ixy=integral(xy dm), Ixz=integral(xz dm), Iyz=integral(yz dm) are RAW integrals (tensor off-diagonals are -Ixy, -Ixz, -Iyz). AVL computes the CG and inertias about that CG from the single item placed at the CG.",
+    "mass_properties_source": "analysis/results/mass_properties.json",
+    "reference": {
+      "Sref_m2": 0.25997999999999993,
+      "Cref_m": 0.192578,
+      "Bref_m": 1.4
+    },
+    "mil_note": "MIL-F-8785C Level 1 class I limits are quoted as a loose sanity reference only (FW-1 is a small UAV flying wing, not a manned aircraft); 'pass' means inside the quoted band, not airworthiness.",
+    "units": "SI: sigma/omega/omega_n in rad/s, periods and times in s"
+  },
+  "cases": [
+    {
+      "name": "xbatt139_V13",
+      "battery_x_mm": 139.0,
+      "V_ms": 13.0,
+      "mass_kg": 0.9020130412538163,
+      "mass_file": "analysis/avl/fw1_xbatt139.mass",
+      "cg_m": [
+        0.18487209793515616,
+        0.00022725858206818715,
+        -0.002802755959595308
+      ],
+      "inertia_diag_kgm2": {
+        "Ixx": 0.05756580140094063,
+        "Iyy": 0.01074859164136426,
+        "Izz": 0.0675395222307334
+      },
+      "CL_target": 0.3288130812882679,
+      "trim": {
+        "alpha_deg": 5.81293,
+        "elevator_deg": 2.48329,
+        "aileron_deg": 0.0,
+        "CL": 0.32881,
+        "CD": 0.0159,
+        "e": 0.9338
+      },
+      "the_deg": 5.81293,
+      "modes": [
+        {
+          "index": 1,
+          "lambda_real_per_s": -15.4273,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 15.4273,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 0.06482015647585773,
+          "t_half_s": 0.044929908704695265,
+          "t_double_s": null,
+          "dominant_states": [
+            "p",
+            "r",
+            "v"
+          ],
+          "dominant_magnitudes": {
+            "p": 0.8727,
+            "r": 0.1324,
+            "v": 0.066
+          },
+          "eigenvector": {
+            "u": [
+              0.0001,
+              0.0
+            ],
+            "v": [
+              0.066,
+              0.0
+            ],
+            "x": [
+              2.078e-07,
+              0.0
+            ],
+            "w": [
+              -0.0005,
+              0.0
+            ],
+            "p": [
+              -0.8727,
+              0.0
+            ],
+            "y": [
+              -0.001912,
+              0.0
+            ],
+            "q": [
+              -0.0004,
+              0.0
+            ],
+            "r": [
+              -0.1324,
+              0.0
+            ],
+            "z": [
+              1.149e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              -0.0574,
+              0.0
+            ],
+            "psi": [
+              -0.008626,
+              0.0
+            ]
+          },
+          "mode": "roll_subsidence",
+          "mode_label": "roll_subsidence"
+        },
+        {
+          "index": 2,
+          "lambda_real_per_s": -0.535309,
+          "lambda_imag_per_s": 5.2562,
+          "omega_n_rad_s": 5.283388511692189,
+          "zeta": 0.10131925729394235,
+          "conjugate_pair": true,
+          "period_s": 1.195385508005705,
+          "tau_s": 1.8680799314041048,
+          "t_half_s": 1.2948543375133712,
+          "t_double_s": null,
+          "dominant_states": [
+            "v",
+            "r",
+            "p"
+          ],
+          "dominant_magnitudes": {
+            "v": 1.0120981424743354,
+            "r": 0.3789209020362957,
+            "p": 0.2328409757753132
+          },
+          "eigenvector": {
+            "u": [
+              -0.0,
+              -0.0
+            ],
+            "v": [
+              0.0876,
+              1.0083
+            ],
+            "x": [
+              -2.518e-06,
+              -2.899e-07
+            ],
+            "w": [
+              0.0001,
+              -0.0
+            ],
+            "p": [
+              0.0774,
+              0.2196
+            ],
+            "y": [
+              0.01773,
+              0.01538
+            ],
+            "q": [
+              -0.0,
+              0.0
+            ],
+            "r": [
+              -0.3747,
+              0.0564
+            ],
+            "z": [
+              8.45e-06,
+              -2.204e-05
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              -0.0417,
+              0.0117
+            ],
+            "psi": [
+              -0.01791,
+              -0.06984
+            ]
+          },
+          "mode": "dutch_roll",
+          "mode_label": "dutch_roll"
+        },
+        {
+          "index": 4,
+          "lambda_real_per_s": -7.81188,
+          "lambda_imag_per_s": 10.9789,
+          "omega_n_rad_s": 13.474483824785274,
+          "zeta": 0.5797535624801189,
+          "conjugate_pair": true,
+          "period_s": 0.5722964329012549,
+          "tau_s": 0.1280101588862092,
+          "t_half_s": 0.08872988071500654,
+          "t_double_s": null,
+          "dominant_states": [
+            "w",
+            "q",
+            "u"
+          ],
+          "dominant_magnitudes": {
+            "w": 1.1363164392016865,
+            "q": 1.115867823713902,
+            "u": 0.08909685740810391
+          },
+          "eigenvector": {
+            "u": [
+              0.0084,
+              -0.0887
+            ],
+            "v": [
+              0.0002,
+              -0.0002
+            ],
+            "x": [
+              0.0008754,
+              -0.002163
+            ],
+            "w": [
+              0.0841,
+              1.1332
+            ],
+            "p": [
+              0.0024,
+              0.0017
+            ],
+            "y": [
+              -9.58e-06,
+              -6.329e-06
+            ],
+            "q": [
+              1.0814,
+              -0.2752
+            ],
+            "r": [
+              0.0003,
+              0.0003
+            ],
+            "z": [
+              0.05839,
+              0.02571
+            ],
+            "the": [
+              -0.0632,
+              -0.0536
+            ],
+            "phi": [
+              0.0,
+              0.0002
+            ],
+            "psi": [
+              -4.745e-06,
+              3.349e-05
+            ]
+          },
+          "mode": "short_period",
+          "mode_label": "short_period"
+        },
+        {
+          "index": 6,
+          "lambda_real_per_s": 0.0524097,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 0.0524097,
+          "zeta": -1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 19.08043739994696,
+          "t_half_s": null,
+          "t_double_s": 13.225551387623767,
+          "dominant_states": [
+            "psi",
+            "phi",
+            "r"
+          ],
+          "dominant_magnitudes": {
+            "psi": 13.17,
+            "phi": 0.9174,
+            "r": 0.6869
+          },
+          "eigenvector": {
+            "u": [
+              -0.0002,
+              0.0
+            ],
+            "v": [
+              -0.2606,
+              0.0
+            ],
+            "x": [
+              -0.003072,
+              0.0
+            ],
+            "w": [
+              -0.0,
+              0.0
+            ],
+            "p": [
+              -0.0219,
+              0.0
+            ],
+            "y": [
+              -3250.0,
+              0.0
+            ],
+            "q": [
+              -0.0,
+              0.0
+            ],
+            "r": [
+              0.6869,
+              0.0
+            ],
+            "z": [
+              -1.138e-05,
+              0.0
+            ],
+            "the": [
+              -0.0,
+              0.0
+            ],
+            "phi": [
+              -0.9174,
+              0.0
+            ],
+            "psi": [
+              -13.17,
+              0.0
+            ]
+          },
+          "mode": "spiral",
+          "mode_label": "spiral"
+        },
+        {
+          "index": 7,
+          "lambda_real_per_s": -0.0159998,
+          "lambda_imag_per_s": 0.921547,
+          "omega_n_rad_s": 0.9216858829389978,
+          "zeta": 0.017359276404430895,
+          "conjugate_pair": true,
+          "period_s": 6.8180844896457655,
+          "tau_s": 62.50078125976574,
+          "t_half_s": 43.32224031300049,
+          "t_double_s": null,
+          "dominant_states": [
+            "u",
+            "the",
+            "q"
+          ],
+          "dominant_magnitudes": {
+            "u": 2.5318554658589814,
+            "the": 0.23923246017210958,
+            "q": 0.22049582762492356
+          },
+          "eigenvector": {
+            "u": [
+              0.5377,
+              -2.4741
+            ],
+            "v": [
+              0.0,
+              0.0008
+            ],
+            "x": [
+              -2.695,
+              -0.536
+            ],
+            "w": [
+              0.0205,
+              -0.1378
+            ],
+            "p": [
+              0.0001,
+              -0.0004
+            ],
+            "y": [
+              -0.005323,
+              0.0004442
+            ],
+            "q": [
+              -0.0296,
+              0.2185
+            ],
+            "r": [
+              -0.0004,
+              -0.0
+            ],
+            "z": [
+              0.4596,
+              -3.323
+            ],
+            "the": [
+              0.2376,
+              0.0279
+            ],
+            "phi": [
+              0.0005,
+              0.0
+            ],
+            "psi": [
+              1.863e-05,
+              -0.000436
+            ]
+          },
+          "mode": "phugoid",
+          "mode_label": "phugoid"
+        }
+      ],
+      "mil_reference_check": [
+        {
+          "mode": "roll_subsidence",
+          "mode_index": 1,
+          "value": 0.06482015647585773,
+          "reference": "MIL-F-8785C L1 class I: tau = 1/|sigma| < 1 s",
+          "pass": true
+        },
+        {
+          "mode": "dutch_roll",
+          "mode_index": 2,
+          "value": {
+            "zeta": 0.10131925729394235,
+            "zeta_omega_n": 0.535309
+          },
+          "reference": "MIL-F-8785C L1 class I: zeta >= 0.08, zeta*wn >= 0.15 rad/s",
+          "pass": true
+        },
+        {
+          "mode": "short_period",
+          "mode_index": 4,
+          "value": 0.5797535624801189,
+          "reference": "MIL-F-8785C L1 class I: 0.35 <= zeta <= 1.3",
+          "pass": true
+        },
+        {
+          "mode": "spiral",
+          "mode_index": 6,
+          "value": 13.225551387623767,
+          "reference": "MIL-F-8785C L1 class I: stable, or time to double > 12 s",
+          "pass": true
+        },
+        {
+          "mode": "phugoid",
+          "mode_index": 7,
+          "value": 0.017359276404430895,
+          "reference": "MIL-F-8785C L1 class I: zeta > 0.04",
+          "pass": false
+        }
+      ],
+      "modes_the0": [
+        {
+          "index": 1,
+          "lambda_real_per_s": -15.4259,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 15.4259,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 0.06482603932347546,
+          "t_half_s": 0.04493398638393515,
+          "t_double_s": null,
+          "dominant_states": [
+            "p",
+            "r",
+            "v"
+          ],
+          "dominant_magnitudes": {
+            "p": 0.8727,
+            "r": 0.1324,
+            "v": 0.0657
+          },
+          "eigenvector": {
+            "u": [
+              0.0001,
+              0.0
+            ],
+            "v": [
+              0.0657,
+              0.0
+            ],
+            "x": [
+              -9.366e-07,
+              0.0
+            ],
+            "w": [
+              -0.0005,
+              0.0
+            ],
+            "p": [
+              -0.8727,
+              0.0
+            ],
+            "y": [
+              -0.001888,
+              0.0
+            ],
+            "q": [
+              -0.0004,
+              0.0
+            ],
+            "r": [
+              -0.1324,
+              0.0
+            ],
+            "z": [
+              1.126e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              -0.0566,
+              0.0
+            ],
+            "psi": [
+              -0.008586,
+              0.0
+            ]
+          },
+          "mode": "roll_subsidence"
+        },
+        {
+          "index": 2,
+          "lambda_real_per_s": -0.500866,
+          "lambda_imag_per_s": 5.25062,
+          "omega_n_rad_s": 5.274455150473459,
+          "zeta": 0.09496070887152012,
+          "conjugate_pair": true,
+          "period_s": 1.1966558820062367,
+          "tau_s": 1.9965419892745764,
+          "t_half_s": 1.383897450735217,
+          "t_double_s": null,
+          "dominant_states": [
+            "v",
+            "r",
+            "p"
+          ],
+          "dominant_magnitudes": {
+            "v": 2.042134738453856,
+            "r": 0.7649373961312129,
+            "p": 0.46865531043614556
+          },
+          "eigenvector": {
+            "u": [
+              -0.0,
+              -0.0
+            ],
+            "v": [
+              1.3023,
+              1.573
+            ],
+            "x": [
+              -3.458e-06,
+              7.002e-06
+            ],
+            "w": [
+              0.0001,
+              -0.0001
+            ],
+            "p": [
+              0.3792,
+              0.2754
+            ],
+            "y": [
+              0.04292,
+              0.003137
+            ],
+            "q": [
+              -0.0,
+              0.0001
+            ],
+            "r": [
+              -0.5611,
+              0.5199
+            ],
+            "z": [
+              -1.108e-05,
+              -4.595e-05
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              -0.0452,
+              0.0765
+            ],
+            "psi": [
+              -0.1082,
+              -0.09653
+            ]
+          },
+          "mode": "dutch_roll"
+        },
+        {
+          "index": 4,
+          "lambda_real_per_s": -7.7818,
+          "lambda_imag_per_s": 10.9575,
+          "omega_n_rad_s": 13.439613740357272,
+          "zeta": 0.5790196169576174,
+          "conjugate_pair": true,
+          "period_s": 0.5734141279652828,
+          "tau_s": 0.12850497314246062,
+          "t_half_s": 0.08907285982162808,
+          "t_double_s": null,
+          "dominant_states": [
+            "w",
+            "q",
+            "u"
+          ],
+          "dominant_magnitudes": {
+            "w": 1.1665598312988494,
+            "q": 1.1482891621886886,
+            "u": 0.09144577628299735
+          },
+          "eigenvector": {
+            "u": [
+              -0.0067,
+              -0.0912
+            ],
+            "v": [
+              0.0002,
+              -0.0002
+            ],
+            "x": [
+              -0.005892,
+              -0.004007
+            ],
+            "w": [
+              0.2778,
+              1.133
+            ],
+            "p": [
+              0.0028,
+              0.0013
+            ],
+            "y": [
+              -1.072e-05,
+              -4.825e-06
+            ],
+            "q": [
+              1.0516,
+              -0.4612
+            ],
+            "r": [
+              0.0004,
+              0.0003
+            ],
+            "z": [
+              0.06313,
+              0.0163
+            ],
+            "the": [
+              -0.0733,
+              -0.0439
+            ],
+            "phi": [
+              0.0,
+              0.0002
+            ],
+            "psi": [
+              7.266e-07,
+              3.462e-05
+            ]
+          },
+          "mode": "short_period"
+        },
+        {
+          "index": 6,
+          "lambda_real_per_s": -0.0178866,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 0.0178866,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 55.907774535126855,
+          "t_half_s": 38.75231629040429,
+          "t_double_s": null,
+          "dominant_states": [
+            "psi",
+            "phi",
+            "r"
+          ],
+          "dominant_magnitudes": {
+            "psi": 38.89,
+            "phi": 0.9201,
+            "r": 0.6957
+          },
+          "eigenvector": {
+            "u": [
+              0.0002,
+              0.0
+            ],
+            "v": [
+              0.2392,
+              0.0
+            ],
+            "x": [
+              -0.008818,
+              0.0
+            ],
+            "w": [
+              0.0,
+              0.0
+            ],
+            "p": [
+              0.0165,
+              0.0
+            ],
+            "y": [
+              28180.0,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0
+            ],
+            "r": [
+              -0.6957,
+              0.0
+            ],
+            "z": [
+              -5.596e-07,
+              0.0
+            ],
+            "the": [
+              -0.0,
+              0.0
+            ],
+            "phi": [
+              0.9201,
+              0.0
+            ],
+            "psi": [
+              -38.89,
+              0.0
+            ]
+          },
+          "mode": "spiral"
+        },
+        {
+          "index": 7,
+          "lambda_real_per_s": -0.0460813,
+          "lambda_imag_per_s": 0.922831,
+          "omega_n_rad_s": 0.9239808119061185,
+          "zeta": 0.049872572467102395,
+          "conjugate_pair": true,
+          "period_s": 6.80859800676352,
+          "tau_s": 21.700776670797048,
+          "t_half_s": 15.04183216532401,
+          "t_double_s": null,
+          "dominant_states": [
+            "u",
+            "the",
+            "q"
+          ],
+          "dominant_magnitudes": {
+            "u": 10.502354953533041,
+            "the": 0.9988122996839797,
+            "q": 0.9229054664482165
+          },
+          "eigenvector": {
+            "u": [
+              10.3999,
+              1.4634
+            ],
+            "v": [
+              -0.0032,
+              0.0004
+            ],
+            "x": [
+              -0.4024,
+              -11.36
+            ],
+            "w": [
+              0.5827,
+              0.0102
+            ],
+            "p": [
+              0.0018,
+              0.0001
+            ],
+            "y": [
+              -0.004367,
+              -0.02183
+            ],
+            "q": [
+              -0.9157,
+              -0.1151
+            ],
+            "r": [
+              0.0,
+              -0.0017
+            ],
+            "z": [
+              13.96,
+              -0.2781
+            ],
+            "the": [
+              -0.0749,
+              0.996
+            ],
+            "phi": [
+              0.0,
+              0.0019
+            ],
+            "psi": [
+              0.001826,
+              -6.659e-05
+            ]
+          },
+          "mode": "phugoid"
+        }
+      ],
+      "mil_reference_check_the0": [
+        {
+          "mode": "roll_subsidence",
+          "mode_index": 1,
+          "value": 0.06482603932347546,
+          "reference": "MIL-F-8785C L1 class I: tau = 1/|sigma| < 1 s",
+          "pass": true
+        },
+        {
+          "mode": "dutch_roll",
+          "mode_index": 2,
+          "value": {
+            "zeta": 0.09496070887152012,
+            "zeta_omega_n": 0.500866
+          },
+          "reference": "MIL-F-8785C L1 class I: zeta >= 0.08, zeta*wn >= 0.15 rad/s",
+          "pass": true
+        },
+        {
+          "mode": "short_period",
+          "mode_index": 4,
+          "value": 0.5790196169576174,
+          "reference": "MIL-F-8785C L1 class I: 0.35 <= zeta <= 1.3",
+          "pass": true
+        },
+        {
+          "mode": "spiral",
+          "mode_index": 6,
+          "value": "stable",
+          "reference": "MIL-F-8785C L1 class I: stable, or time to double > 12 s",
+          "pass": true
+        },
+        {
+          "mode": "phugoid",
+          "mode_index": 7,
+          "value": 0.049872572467102395,
+          "reference": "MIL-F-8785C L1 class I: zeta > 0.04",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "xbatt159_V13",
+      "battery_x_mm": 159.0,
+      "V_ms": 13.0,
+      "mass_kg": 0.9020130412538163,
+      "mass_file": "analysis/avl/fw1.mass",
+      "cg_m": [
+        0.18868579002459465,
+        0.00022725858206818715,
+        -0.002802755959595308
+      ],
+      "inertia_diag_kgm2": {
+        "Ixx": 0.05756580140094063,
+        "Iyy": 0.010474232534789912,
+        "Izz": 0.06726516312415902
+      },
+      "CL_target": 0.3288130812882679,
+      "trim": {
+        "alpha_deg": 5.58923,
+        "elevator_deg": 3.11399,
+        "aileron_deg": 0.0,
+        "CL": 0.32881,
+        "CD": 0.0158,
+        "e": 0.9439
+      },
+      "the_deg": 5.58923,
+      "modes": [
+        {
+          "index": 1,
+          "lambda_real_per_s": -15.4317,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 15.4317,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 0.06480167447526844,
+          "t_half_s": 0.044917097958095696,
+          "t_double_s": null,
+          "dominant_states": [
+            "p",
+            "r",
+            "v"
+          ],
+          "dominant_magnitudes": {
+            "p": 0.8794,
+            "r": 0.1292,
+            "v": 0.0664
+          },
+          "eigenvector": {
+            "u": [
+              0.0001,
+              0.0
+            ],
+            "v": [
+              -0.0664,
+              0.0
+            ],
+            "x": [
+              -1.104e-06,
+              0.0
+            ],
+            "w": [
+              -0.0004,
+              0.0
+            ],
+            "p": [
+              0.8794,
+              0.0
+            ],
+            "y": [
+              0.001955,
+              0.0
+            ],
+            "q": [
+              -0.0,
+              0.0
+            ],
+            "r": [
+              0.1292,
+              0.0
+            ],
+            "z": [
+              2.247e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.0578,
+              0.0
+            ],
+            "psi": [
+              0.008415,
+              0.0
+            ]
+          },
+          "mode": "roll_subsidence",
+          "mode_label": "roll_subsidence"
+        },
+        {
+          "index": 2,
+          "lambda_real_per_s": -0.529834,
+          "lambda_imag_per_s": 5.22265,
+          "omega_n_rad_s": 5.249456837621965,
+          "zeta": 0.10093120419674086,
+          "conjugate_pair": true,
+          "period_s": 1.2030645950196905,
+          "tau_s": 1.8873835956167402,
+          "t_half_s": 1.3082346179368354,
+          "t_double_s": null,
+          "dominant_states": [
+            "v",
+            "r",
+            "p"
+          ],
+          "dominant_magnitudes": {
+            "v": 1.5132699693048823,
+            "r": 0.5617097204072581,
+            "p": 0.35445600573272845
+          },
+          "eigenvector": {
+            "u": [
+              0.0,
+              -0.0
+            ],
+            "v": [
+              -0.6214,
+              -1.3798
+            ],
+            "x": [
+              -2.644e-06,
+              -4.714e-06
+            ],
+            "w": [
+              -0.0,
+              -0.0001
+            ],
+            "p": [
+              -0.2185,
+              -0.2791
+            ],
+            "y": [
+              -0.0335,
+              -0.01268
+            ],
+            "q": [
+              -0.0001,
+              0.0
+            ],
+            "r": [
+              0.4966,
+              -0.2625
+            ],
+            "z": [
+              1.872e-05,
+              -1.32e-05
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.0545,
+              -0.0381
+            ],
+            "psi": [
+              0.05957,
+              0.08949
+            ]
+          },
+          "mode": "dutch_roll",
+          "mode_label": "dutch_roll"
+        },
+        {
+          "index": 4,
+          "lambda_real_per_s": -7.72274,
+          "lambda_imag_per_s": 9.64077,
+          "omega_n_rad_s": 12.35253655329544,
+          "zeta": 0.6251946688584952,
+          "conjugate_pair": true,
+          "period_s": 0.6517306508898756,
+          "tau_s": 0.12948772067944797,
+          "t_half_s": 0.08975404850609309,
+          "t_double_s": null,
+          "dominant_states": [
+            "w",
+            "q",
+            "u"
+          ],
+          "dominant_magnitudes": {
+            "w": 1.157598483931281,
+            "q": 0.9996857756315232,
+            "u": 0.08777983823179444
+          },
+          "eigenvector": {
+            "u": [
+              -0.0849,
+              -0.0223
+            ],
+            "v": [
+              -0.0003,
+              -0.0002
+            ],
+            "x": [
+              -0.003106,
+              -0.0004352
+            ],
+            "w": [
+              1.1567,
+              -0.0456
+            ],
+            "p": [
+              0.0019,
+              -0.0024
+            ],
+            "y": [
+              -6.433e-06,
+              1.405e-05
+            ],
+            "q": [
+              -0.2446,
+              -0.9693
+            ],
+            "r": [
+              0.0003,
+              -0.0004
+            ],
+            "z": [
+              0.02372,
+              -0.07338
+            ],
+            "the": [
+              -0.0489,
+              0.0645
+            ],
+            "phi": [
+              0.0003,
+              -0.0
+            ],
+            "psi": [
+              3.88e-05,
+              1.959e-06
+            ]
+          },
+          "mode": "short_period",
+          "mode_label": "short_period"
+        },
+        {
+          "index": 6,
+          "lambda_real_per_s": 0.0534959,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 0.0534959,
+          "zeta": -1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 18.69302133434525,
+          "t_half_s": null,
+          "t_double_s": 12.957015034048316,
+          "dominant_states": [
+            "psi",
+            "phi",
+            "r"
+          ],
+          "dominant_magnitudes": {
+            "psi": 12.87,
+            "phi": 0.9147,
+            "r": 0.6852
+          },
+          "eigenvector": {
+            "u": [
+              0.0002,
+              0.0
+            ],
+            "v": [
+              0.2615,
+              0.0
+            ],
+            "x": [
+              0.003019,
+              0.0
+            ],
+            "w": [
+              0.0,
+              0.0
+            ],
+            "p": [
+              0.0181,
+              0.0
+            ],
+            "y": [
+              3111.0,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0
+            ],
+            "r": [
+              -0.6852,
+              0.0
+            ],
+            "z": [
+              1.32e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.9147,
+              0.0
+            ],
+            "psi": [
+              12.87,
+              0.0
+            ]
+          },
+          "mode": "spiral",
+          "mode_label": "spiral"
+        },
+        {
+          "index": 7,
+          "lambda_real_per_s": -0.0136079,
+          "lambda_imag_per_s": 0.886572,
+          "omega_n_rad_s": 0.8866764269599199,
+          "zeta": 0.015347086700676561,
+          "conjugate_pair": true,
+          "period_s": 7.087055881732771,
+          "tau_s": 73.48672462319682,
+          "t_half_s": 50.93711598115399,
+          "t_double_s": null,
+          "dominant_states": [
+            "u",
+            "the",
+            "q"
+          ],
+          "dominant_magnitudes": {
+            "u": 3.014002284338882,
+            "the": 0.2739838133904994,
+            "q": 0.24295423437347208
+          },
+          "eigenvector": {
+            "u": [
+              0.7956,
+              2.9071
+            ],
+            "v": [
+              -0.0004,
+              -0.0008
+            ],
+            "x": [
+              3.263,
+              -0.9481
+            ],
+            "w": [
+              0.0452,
+              0.1244
+            ],
+            "p": [
+              0.0001,
+              0.0004
+            ],
+            "y": [
+              0.00539,
+              -0.003431
+            ],
+            "q": [
+              -0.085,
+              -0.2276
+            ],
+            "r": [
+              0.0004,
+              -0.0002
+            ],
+            "z": [
+              1.34,
+              3.758
+            ],
+            "the": [
+              -0.2552,
+              0.0997
+            ],
+            "phi": [
+              -0.0005,
+              0.0002
+            ],
+            "psi": [
+              0.000218,
+              0.0004531
+            ]
+          },
+          "mode": "phugoid",
+          "mode_label": "phugoid"
+        }
+      ],
+      "mil_reference_check": [
+        {
+          "mode": "roll_subsidence",
+          "mode_index": 1,
+          "value": 0.06480167447526844,
+          "reference": "MIL-F-8785C L1 class I: tau = 1/|sigma| < 1 s",
+          "pass": true
+        },
+        {
+          "mode": "dutch_roll",
+          "mode_index": 2,
+          "value": {
+            "zeta": 0.10093120419674086,
+            "zeta_omega_n": 0.529834
+          },
+          "reference": "MIL-F-8785C L1 class I: zeta >= 0.08, zeta*wn >= 0.15 rad/s",
+          "pass": true
+        },
+        {
+          "mode": "short_period",
+          "mode_index": 4,
+          "value": 0.6251946688584952,
+          "reference": "MIL-F-8785C L1 class I: 0.35 <= zeta <= 1.3",
+          "pass": true
+        },
+        {
+          "mode": "spiral",
+          "mode_index": 6,
+          "value": 12.957015034048316,
+          "reference": "MIL-F-8785C L1 class I: stable, or time to double > 12 s",
+          "pass": true
+        },
+        {
+          "mode": "phugoid",
+          "mode_index": 7,
+          "value": 0.015347086700676561,
+          "reference": "MIL-F-8785C L1 class I: zeta > 0.04",
+          "pass": false
+        }
+      ],
+      "modes_the0": [
+        {
+          "index": 1,
+          "lambda_real_per_s": -15.4304,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 15.4304,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 0.06480713396930735,
+          "t_half_s": 0.04492088219099604,
+          "t_double_s": null,
+          "dominant_states": [
+            "p",
+            "r",
+            "v"
+          ],
+          "dominant_magnitudes": {
+            "p": 0.8794,
+            "r": 0.1293,
+            "v": 0.0661
+          },
+          "eigenvector": {
+            "u": [
+              0.0001,
+              0.0
+            ],
+            "v": [
+              -0.0661,
+              0.0
+            ],
+            "x": [
+              -3.287e-06,
+              0.0
+            ],
+            "w": [
+              -0.0004,
+              0.0
+            ],
+            "p": [
+              0.8794,
+              0.0
+            ],
+            "y": [
+              0.001932,
+              0.0
+            ],
+            "q": [
+              -0.0,
+              0.0
+            ],
+            "r": [
+              0.1293,
+              0.0
+            ],
+            "z": [
+              2.225e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.057,
+              0.0
+            ],
+            "psi": [
+              0.008378,
+              0.0
+            ]
+          },
+          "mode": "roll_subsidence"
+        },
+        {
+          "index": 2,
+          "lambda_real_per_s": -0.496821,
+          "lambda_imag_per_s": 5.21728,
+          "omega_n_rad_s": 5.2408817678364965,
+          "zeta": 0.09479721581376069,
+          "conjugate_pair": true,
+          "period_s": 1.2043028756707683,
+          "tau_s": 2.012797365650808,
+          "t_half_s": 1.3951648190393426,
+          "t_double_s": null,
+          "dominant_states": [
+            "v",
+            "r",
+            "p"
+          ],
+          "dominant_magnitudes": {
+            "v": 1.925453829620435,
+            "r": 0.7149114070988097,
+            "p": 0.44980485768830913
+          },
+          "eigenvector": {
+            "u": [
+              0.0,
+              -0.0
+            ],
+            "v": [
+              -1.1333,
+              -1.5566
+            ],
+            "x": [
+              -6.337e-06,
+              -3.255e-06
+            ],
+            "w": [
+              -0.0,
+              -0.0001
+            ],
+            "p": [
+              -0.3435,
+              -0.2904
+            ],
+            "y": [
+              -0.04137,
+              -0.004984
+            ],
+            "q": [
+              -0.0001,
+              0.0
+            ],
+            "r": [
+              0.5534,
+              -0.4526
+            ],
+            "z": [
+              1.993e-05,
+              -2.107e-05
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.049,
+              -0.0705
+            ],
+            "psi": [
+              0.09598,
+              0.09692
+            ]
+          },
+          "mode": "dutch_roll"
+        },
+        {
+          "index": 4,
+          "lambda_real_per_s": -7.69601,
+          "lambda_imag_per_s": 9.6193,
+          "omega_n_rad_s": 12.319070679645442,
+          "zeta": 0.6247232603930073,
+          "conjugate_pair": true,
+          "period_s": 0.6531852948945959,
+          "tau_s": 0.1299374610999726,
+          "t_half_s": 0.09006578481056356,
+          "t_double_s": null,
+          "dominant_states": [
+            "w",
+            "q",
+            "u"
+          ],
+          "dominant_magnitudes": {
+            "w": 1.0202237009597455,
+            "q": 0.8833585059306329,
+            "u": 0.07719125598149054
+          },
+          "eigenvector": {
+            "u": [
+              0.0245,
+              -0.0732
+            ],
+            "v": [
+              0.0002,
+              -0.0002
+            ],
+            "x": [
+              -0.005557,
+              -0.005206
+            ],
+            "w": [
+              -0.0294,
+              1.0198
+            ],
+            "p": [
+              0.002,
+              0.0018
+            ],
+            "y": [
+              -1.19e-05,
+              -6.552e-06
+            ],
+            "q": [
+              0.8696,
+              -0.1553
+            ],
+            "r": [
+              0.0003,
+              0.0003
+            ],
+            "z": [
+              0.06278,
+              0.02539
+            ],
+            "the": [
+              -0.0539,
+              -0.0472
+            ],
+            "phi": [
+              -0.0,
+              0.0002
+            ],
+            "psi": [
+              -4.18e-06,
+              3.391e-05
+            ]
+          },
+          "mode": "short_period"
+        },
+        {
+          "index": 6,
+          "lambda_real_per_s": -0.0138775,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 0.0138775,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 72.05908845253109,
+          "t_half_s": 49.94755399459163,
+          "t_double_s": null,
+          "dominant_states": [
+            "psi",
+            "phi",
+            "r"
+          ],
+          "dominant_magnitudes": {
+            "psi": 49.96,
+            "phi": 0.9172,
+            "r": 0.6934
+          },
+          "eigenvector": {
+            "u": [
+              -0.0002,
+              0.0
+            ],
+            "v": [
+              -0.2407,
+              0.0
+            ],
+            "x": [
+              0.01135,
+              0.0
+            ],
+            "w": [
+              -0.0,
+              0.0
+            ],
+            "p": [
+              -0.0127,
+              0.0
+            ],
+            "y": [
+              -46650.0,
+              0.0
+            ],
+            "q": [
+              -0.0,
+              0.0
+            ],
+            "r": [
+              0.6934,
+              0.0
+            ],
+            "z": [
+              5.058e-06,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              -0.9172,
+              0.0
+            ],
+            "psi": [
+              49.96,
+              0.0
+            ]
+          },
+          "mode": "spiral"
+        },
+        {
+          "index": 7,
+          "lambda_real_per_s": -0.0403389,
+          "lambda_imag_per_s": 0.888159,
+          "omega_n_rad_s": 0.8890745953710577,
+          "zeta": 0.04537178343642183,
+          "conjugate_pair": true,
+          "period_s": 7.07439243106199,
+          "tau_s": 24.78996700455392,
+          "t_half_s": 17.183095735380622,
+          "t_double_s": null,
+          "dominant_states": [
+            "u",
+            "the",
+            "q"
+          ],
+          "dominant_magnitudes": {
+            "u": 7.881087346933797,
+            "the": 0.7210146877838204,
+            "q": 0.641047775130684
+          },
+          "eigenvector": {
+            "u": [
+              5.6484,
+              5.4961
+            ],
+            "v": [
+              -0.0021,
+              -0.0012
+            ],
+            "x": [
+              5.07,
+              -7.249
+            ],
+            "w": [
+              0.2856,
+              0.202
+            ],
+            "p": [
+              0.0009,
+              0.0007
+            ],
+            "y": [
+              0.007023,
+              -0.01523
+            ],
+            "q": [
+              -0.4728,
+              -0.4329
+            ],
+            "r": [
+              0.0007,
+              -0.001
+            ],
+            "z": [
+              8.561,
+              6.024
+            ],
+            "the": [
+              -0.4623,
+              0.5533
+            ],
+            "phi": [
+              -0.0008,
+              0.0011
+            ],
+            "psi": [
+              0.001107,
+              0.0007303
+            ]
+          },
+          "mode": "phugoid"
+        }
+      ],
+      "mil_reference_check_the0": [
+        {
+          "mode": "roll_subsidence",
+          "mode_index": 1,
+          "value": 0.06480713396930735,
+          "reference": "MIL-F-8785C L1 class I: tau = 1/|sigma| < 1 s",
+          "pass": true
+        },
+        {
+          "mode": "dutch_roll",
+          "mode_index": 2,
+          "value": {
+            "zeta": 0.09479721581376069,
+            "zeta_omega_n": 0.496821
+          },
+          "reference": "MIL-F-8785C L1 class I: zeta >= 0.08, zeta*wn >= 0.15 rad/s",
+          "pass": true
+        },
+        {
+          "mode": "short_period",
+          "mode_index": 4,
+          "value": 0.6247232603930073,
+          "reference": "MIL-F-8785C L1 class I: 0.35 <= zeta <= 1.3",
+          "pass": true
+        },
+        {
+          "mode": "spiral",
+          "mode_index": 6,
+          "value": "stable",
+          "reference": "MIL-F-8785C L1 class I: stable, or time to double > 12 s",
+          "pass": true
+        },
+        {
+          "mode": "phugoid",
+          "mode_index": 7,
+          "value": 0.04537178343642183,
+          "reference": "MIL-F-8785C L1 class I: zeta > 0.04",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "xbatt179_V13",
+      "battery_x_mm": 179.0,
+      "V_ms": 13.0,
+      "mass_kg": 0.9020130412538163,
+      "mass_file": "analysis/avl/fw1_xbatt179.mass",
+      "cg_m": [
+        0.19249948211403312,
+        0.00022725858206818715,
+        -0.002802755959595308
+      ],
+      "inertia_diag_kgm2": {
+        "Ixx": 0.05756580140094063,
+        "Iyy": 0.010311235226640231,
+        "Izz": 0.06710216581600932
+      },
+      "CL_target": 0.3288130812882679,
+      "trim": {
+        "alpha_deg": 5.36568,
+        "elevator_deg": 3.74444,
+        "aileron_deg": 0.0,
+        "CL": 0.32881,
+        "CD": 0.01573,
+        "e": 0.9507
+      },
+      "the_deg": 5.36568,
+      "modes": [
+        {
+          "index": 1,
+          "lambda_real_per_s": -15.4366,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 15.4366,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 0.06478110464739645,
+          "t_half_s": 0.044902840039901616,
+          "t_double_s": null,
+          "dominant_states": [
+            "p",
+            "r",
+            "v"
+          ],
+          "dominant_magnitudes": {
+            "p": 0.8861,
+            "r": 0.1258,
+            "v": 0.0666
+          },
+          "eigenvector": {
+            "u": [
+              0.0002,
+              0.0
+            ],
+            "v": [
+              -0.0666,
+              0.0
+            ],
+            "x": [
+              -2.416e-06,
+              0.0
+            ],
+            "w": [
+              -0.0017,
+              0.0
+            ],
+            "p": [
+              0.8861,
+              0.0
+            ],
+            "y": [
+              0.001998,
+              0.0
+            ],
+            "q": [
+              -0.0007,
+              0.0
+            ],
+            "r": [
+              0.1258,
+              0.0
+            ],
+            "z": [
+              7.405e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.0582,
+              0.0
+            ],
+            "psi": [
+              0.008188,
+              0.0
+            ]
+          },
+          "mode": "roll_subsidence",
+          "mode_label": "roll_subsidence"
+        },
+        {
+          "index": 2,
+          "lambda_real_per_s": -0.524279,
+          "lambda_imag_per_s": 5.18491,
+          "omega_n_rad_s": 5.211349170602658,
+          "zeta": 0.10060331458069825,
+          "conjugate_pair": true,
+          "period_s": 1.2118214794817241,
+          "tau_s": 1.9073813751838238,
+          "t_half_s": 1.3220960224612186,
+          "t_double_s": null,
+          "dominant_states": [
+            "v",
+            "r",
+            "p"
+          ],
+          "dominant_magnitudes": {
+            "v": 2.402087196585503,
+            "r": 0.8827966923363499,
+            "p": 0.5725818107484729
+          },
+          "eigenvector": {
+            "u": [
+              -0.0001,
+              -0.0001
+            ],
+            "v": [
+              -1.8449,
+              1.5383
+            ],
+            "x": [
+              -7.355e-06,
+              2.465e-05
+            ],
+            "w": [
+              -0.0004,
+              0.0
+            ],
+            "p": [
+              -0.3447,
+              0.4572
+            ],
+            "y": [
+              -0.004262,
+              0.05801
+            ],
+            "q": [
+              0.0003,
+              0.0003
+            ],
+            "r": [
+              -0.607,
+              -0.641
+            ],
+            "z": [
+              -0.0001574,
+              -1.141e-05
+            ],
+            "the": [
+              0.0,
+              -0.0001
+            ],
+            "phi": [
+              -0.0836,
+              -0.069
+            ],
+            "psi": [
+              0.1111,
+              -0.1288
+            ]
+          },
+          "mode": "dutch_roll",
+          "mode_label": "dutch_roll"
+        },
+        {
+          "index": 4,
+          "lambda_real_per_s": -7.61569,
+          "lambda_imag_per_s": 7.95786,
+          "omega_n_rad_s": 11.014820468609555,
+          "zeta": 0.6914039154522288,
+          "conjugate_pair": true,
+          "period_s": 0.7895571557151779,
+          "tau_s": 0.13130786573508113,
+          "t_half_s": 0.09101567691961533,
+          "t_double_s": null,
+          "dominant_states": [
+            "w",
+            "q",
+            "u"
+          ],
+          "dominant_magnitudes": {
+            "w": 1.1892312853267861,
+            "q": 0.8538014991788196,
+            "u": 0.09535140271647816
+          },
+          "eigenvector": {
+            "u": [
+              -0.0642,
+              0.0705
+            ],
+            "v": [
+              -0.0003,
+              0.0003
+            ],
+            "x": [
+              -0.000248,
+              0.004616
+            ],
+            "w": [
+              0.3108,
+              -1.1479
+            ],
+            "p": [
+              -0.0017,
+              -0.0028
+            ],
+            "y": [
+              2.119e-05,
+              1.112e-05
+            ],
+            "q": [
+              -0.8538,
+              -0.0016
+            ],
+            "r": [
+              -0.0003,
+              -0.0004
+            ],
+            "z": [
+              -0.091,
+              -0.03992
+            ],
+            "the": [
+              0.0535,
+              0.0561
+            ],
+            "phi": [
+              0.0001,
+              -0.0003
+            ],
+            "psi": [
+              1.077e-05,
+              -4.65e-05
+            ]
+          },
+          "mode": "short_period",
+          "mode_label": "short_period"
+        },
+        {
+          "index": 6,
+          "lambda_real_per_s": 0.0545007,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 0.0545007,
+          "zeta": -1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 18.348388185839816,
+          "t_half_s": null,
+          "t_double_s": 12.718133538834277,
+          "dominant_states": [
+            "psi",
+            "phi",
+            "r"
+          ],
+          "dominant_magnitudes": {
+            "psi": 12.59,
+            "phi": 0.9119,
+            "r": 0.6833
+          },
+          "eigenvector": {
+            "u": [
+              0.0002,
+              0.0
+            ],
+            "v": [
+              0.2626,
+              0.0
+            ],
+            "x": [
+              0.002995,
+              0.0
+            ],
+            "w": [
+              0.0,
+              0.0
+            ],
+            "p": [
+              0.0145,
+              0.0
+            ],
+            "y": [
+              2988.0,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0
+            ],
+            "r": [
+              -0.6833,
+              0.0
+            ],
+            "z": [
+              1.736e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.9119,
+              0.0
+            ],
+            "psi": [
+              12.59,
+              0.0
+            ]
+          },
+          "mode": "spiral",
+          "mode_label": "spiral"
+        },
+        {
+          "index": 7,
+          "lambda_real_per_s": -0.0118227,
+          "lambda_imag_per_s": 0.829443,
+          "omega_n_rad_s": 0.8295272548170374,
+          "zeta": 0.014252334605458678,
+          "conjugate_pair": true,
+          "period_s": 7.575186368658951,
+          "tau_s": 84.58304786554679,
+          "t_half_s": 58.62850115117065,
+          "t_double_s": null,
+          "dominant_states": [
+            "u",
+            "the",
+            "q"
+          ],
+          "dominant_magnitudes": {
+            "u": 11.57518132946521,
+            "the": 0.984463615376414,
+            "q": 0.816648767831067
+          },
+          "eigenvector": {
+            "u": [
+              11.3645,
+              2.1984
+            ],
+            "v": [
+              -0.0033,
+              0.0001
+            ],
+            "x": [
+              2.446,
+              -13.71
+            ],
+            "w": [
+              0.3305,
+              0.0276
+            ],
+            "p": [
+              0.0014,
+              0.0002
+            ],
+            "y": [
+              -0.002923,
+              -0.02456
+            ],
+            "q": [
+              -0.8136,
+              -0.0705
+            ],
+            "r": [
+              0.0,
+              -0.0015
+            ],
+            "z": [
+              15.2,
+              1.781
+            ],
+            "the": [
+              -0.071,
+              0.9819
+            ],
+            "phi": [
+              -0.0,
+              0.0017
+            ],
+            "psi": [
+              0.001825,
+              -1.179e-05
+            ]
+          },
+          "mode": "phugoid",
+          "mode_label": "phugoid"
+        }
+      ],
+      "mil_reference_check": [
+        {
+          "mode": "roll_subsidence",
+          "mode_index": 1,
+          "value": 0.06478110464739645,
+          "reference": "MIL-F-8785C L1 class I: tau = 1/|sigma| < 1 s",
+          "pass": true
+        },
+        {
+          "mode": "dutch_roll",
+          "mode_index": 2,
+          "value": {
+            "zeta": 0.10060331458069825,
+            "zeta_omega_n": 0.524279
+          },
+          "reference": "MIL-F-8785C L1 class I: zeta >= 0.08, zeta*wn >= 0.15 rad/s",
+          "pass": true
+        },
+        {
+          "mode": "short_period",
+          "mode_index": 4,
+          "value": 0.6914039154522288,
+          "reference": "MIL-F-8785C L1 class I: 0.35 <= zeta <= 1.3",
+          "pass": true
+        },
+        {
+          "mode": "spiral",
+          "mode_index": 6,
+          "value": 12.718133538834277,
+          "reference": "MIL-F-8785C L1 class I: stable, or time to double > 12 s",
+          "pass": true
+        },
+        {
+          "mode": "phugoid",
+          "mode_index": 7,
+          "value": 0.014252334605458678,
+          "reference": "MIL-F-8785C L1 class I: zeta > 0.04",
+          "pass": false
+        }
+      ],
+      "modes_the0": [
+        {
+          "index": 1,
+          "lambda_real_per_s": -15.4354,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 15.4354,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 0.06478614094872825,
+          "t_half_s": 0.0449063309379702,
+          "t_double_s": null,
+          "dominant_states": [
+            "p",
+            "r",
+            "v"
+          ],
+          "dominant_magnitudes": {
+            "p": 0.8861,
+            "r": 0.1259,
+            "v": 0.0663
+          },
+          "eigenvector": {
+            "u": [
+              0.0002,
+              0.0
+            ],
+            "v": [
+              -0.0663,
+              0.0
+            ],
+            "x": [
+              -9.299e-06,
+              0.0
+            ],
+            "w": [
+              -0.0017,
+              0.0
+            ],
+            "p": [
+              0.8861,
+              0.0
+            ],
+            "y": [
+              0.001977,
+              0.0
+            ],
+            "q": [
+              -0.0007,
+              0.0
+            ],
+            "r": [
+              0.1259,
+              0.0
+            ],
+            "z": [
+              7.319e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.0574,
+              0.0
+            ],
+            "psi": [
+              0.008155,
+              0.0
+            ]
+          },
+          "mode": "roll_subsidence"
+        },
+        {
+          "index": 2,
+          "lambda_real_per_s": -0.492691,
+          "lambda_imag_per_s": 5.17977,
+          "omega_n_rad_s": 5.2031492073917125,
+          "zeta": 0.09469092281652657,
+          "conjugate_pair": true,
+          "period_s": 1.2130239966600034,
+          "tau_s": 2.029669711847791,
+          "t_half_s": 1.4068598382352129,
+          "t_double_s": null,
+          "dominant_states": [
+            "v",
+            "r",
+            "p"
+          ],
+          "dominant_magnitudes": {
+            "v": 2.2309242658593322,
+            "r": 0.820215447306377,
+            "p": 0.5305211871358202
+          },
+          "eigenvector": {
+            "u": [
+              0.0,
+              -0.0001
+            ],
+            "v": [
+              -1.5798,
+              -1.5752
+            ],
+            "x": [
+              -2.307e-05,
+              8.429e-06
+            ],
+            "w": [
+              -0.0001,
+              -0.0004
+            ],
+            "p": [
+              -0.4508,
+              -0.2797
+            ],
+            "y": [
+              -0.0496,
+              0.002655
+            ],
+            "q": [
+              -0.0002,
+              0.0003
+            ],
+            "r": [
+              0.5453,
+              -0.6127
+            ],
+            "z": [
+              -2.395e-06,
+              -0.0001454
+            ],
+            "the": [
+              0.0001,
+              0.0
+            ],
+            "phi": [
+              0.0453,
+              -0.0913
+            ],
+            "psi": [
+              0.1271,
+              0.09318
+            ]
+          },
+          "mode": "dutch_roll"
+        },
+        {
+          "index": 4,
+          "lambda_real_per_s": -7.59329,
+          "lambda_imag_per_s": 7.9363,
+          "omega_n_rad_s": 10.983756675841832,
+          "zeta": 0.6913199394430344,
+          "conjugate_pair": true,
+          "period_s": 0.7917020912994199,
+          "tau_s": 0.13169522038536657,
+          "t_half_s": 0.09128417070333746,
+          "t_double_s": null,
+          "dominant_states": [
+            "w",
+            "q",
+            "u"
+          ],
+          "dominant_magnitudes": {
+            "w": 1.1438439797454896,
+            "q": 0.8238226083326434,
+            "u": 0.09160021834035113
+          },
+          "eigenvector": {
+            "u": [
+              0.0002,
+              0.0916
+            ],
+            "v": [
+              0.0,
+              0.0004
+            ],
+            "x": [
+              0.01132,
+              0.0006139
+            ],
+            "w": [
+              -0.5247,
+              -1.0164
+            ],
+            "p": [
+              -0.003,
+              -0.0009
+            ],
+            "y": [
+              2.224e-05,
+              -5.741e-06
+            ],
+            "q": [
+              -0.61,
+              0.5537
+            ],
+            "r": [
+              -0.0005,
+              -0.0001
+            ],
+            "z": [
+              -0.0903,
+              0.03049
+            ],
+            "the": [
+              0.0748,
+              0.0053
+            ],
+            "phi": [
+              -0.0001,
+              -0.0003
+            ],
+            "psi": [
+              -2.239e-05,
+              -4.001e-05
+            ]
+          },
+          "mode": "short_period"
+        },
+        {
+          "index": 6,
+          "lambda_real_per_s": -0.0099545,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 0.0099545,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 100.45707971269276,
+          "t_half_s": 69.63154157013867,
+          "t_double_s": null,
+          "dominant_states": [
+            "psi",
+            "phi",
+            "r"
+          ],
+          "dominant_magnitudes": {
+            "psi": 87.41,
+            "phi": 1.1512,
+            "r": 0.8701
+          },
+          "eigenvector": {
+            "u": [
+              -0.0002,
+              0.0
+            ],
+            "v": [
+              -0.3051,
+              0.0
+            ],
+            "x": [
+              0.01993,
+              0.0
+            ],
+            "w": [
+              -0.0,
+              0.0
+            ],
+            "p": [
+              -0.0115,
+              0.0
+            ],
+            "y": [
+              -113800.0,
+              0.0
+            ],
+            "q": [
+              -0.0,
+              0.0
+            ],
+            "r": [
+              0.8701,
+              0.0
+            ],
+            "z": [
+              1.834e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              -1.1512,
+              0.0
+            ],
+            "psi": [
+              87.41,
+              0.0
+            ]
+          },
+          "mode": "spiral"
+        },
+        {
+          "index": 7,
+          "lambda_real_per_s": -0.0342261,
+          "lambda_imag_per_s": 0.831233,
+          "omega_n_rad_s": 0.8319373331028065,
+          "zeta": 0.04114023813831001,
+          "conjugate_pair": true,
+          "period_s": 7.558873754025148,
+          "tau_s": 29.217468540090746,
+          "t_half_s": 20.2520059416628,
+          "t_double_s": null,
+          "dominant_states": [
+            "u",
+            "the",
+            "q"
+          ],
+          "dominant_magnitudes": {
+            "u": 11.684431833854823,
+            "the": 1.000089326010432,
+            "q": 0.8320820272064529
+          },
+          "eigenvector": {
+            "u": [
+              11.6022,
+              -1.3838
+            ],
+            "v": [
+              -0.0032,
+              0.0011
+            ],
+            "x": [
+              -3.651,
+              -13.5
+            ],
+            "w": [
+              0.3202,
+              -0.117
+            ],
+            "p": [
+              0.0014,
+              -0.0003
+            ],
+            "y": [
+              -0.01136,
+              -0.02234
+            ],
+            "q": [
+              -0.8201,
+              0.1407
+            ],
+            "r": [
+              -0.0004,
+              -0.0015
+            ],
+            "z": [
+              14.91,
+              -4.261
+            ],
+            "the": [
+              0.2095,
+              0.9779
+            ],
+            "phi": [
+              0.0005,
+              0.0017
+            ],
+            "psi": [
+              0.001758,
+              -0.0005997
+            ]
+          },
+          "mode": "phugoid"
+        }
+      ],
+      "mil_reference_check_the0": [
+        {
+          "mode": "roll_subsidence",
+          "mode_index": 1,
+          "value": 0.06478614094872825,
+          "reference": "MIL-F-8785C L1 class I: tau = 1/|sigma| < 1 s",
+          "pass": true
+        },
+        {
+          "mode": "dutch_roll",
+          "mode_index": 2,
+          "value": {
+            "zeta": 0.09469092281652657,
+            "zeta_omega_n": 0.49269100000000005
+          },
+          "reference": "MIL-F-8785C L1 class I: zeta >= 0.08, zeta*wn >= 0.15 rad/s",
+          "pass": true
+        },
+        {
+          "mode": "short_period",
+          "mode_index": 4,
+          "value": 0.6913199394430344,
+          "reference": "MIL-F-8785C L1 class I: 0.35 <= zeta <= 1.3",
+          "pass": true
+        },
+        {
+          "mode": "spiral",
+          "mode_index": 6,
+          "value": "stable",
+          "reference": "MIL-F-8785C L1 class I: stable, or time to double > 12 s",
+          "pass": true
+        },
+        {
+          "mode": "phugoid",
+          "mode_index": 7,
+          "value": 0.04114023813831001,
+          "reference": "MIL-F-8785C L1 class I: zeta > 0.04",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "xbatt159_V11",
+      "battery_x_mm": 159.0,
+      "V_ms": 11.0,
+      "mass_kg": 0.9020130412538163,
+      "mass_file": "analysis/avl/fw1.mass",
+      "cg_m": [
+        0.18868579002459465,
+        0.00022725858206818715,
+        -0.002802755959595308
+      ],
+      "inertia_diag_kgm2": {
+        "Ixx": 0.05756580140094063,
+        "Iyy": 0.010474232534789912,
+        "Izz": 0.06726516312415902
+      },
+      "CL_target": 0.4592513284108866,
+      "trim": {
+        "alpha_deg": 7.56845,
+        "elevator_deg": 2.30194,
+        "aileron_deg": 0.0,
+        "CL": 0.45925,
+        "CD": 0.021,
+        "e": 1.0022
+      },
+      "the_deg": 7.56845,
+      "modes": [
+        {
+          "index": 1,
+          "lambda_real_per_s": -13.0687,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 13.0687,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 0.07651870499743663,
+          "t_half_s": 0.053038724629071395,
+          "t_double_s": null,
+          "dominant_states": [
+            "p",
+            "r",
+            "v"
+          ],
+          "dominant_magnitudes": {
+            "p": 0.8948,
+            "r": 0.1863,
+            "v": 0.096
+          },
+          "eigenvector": {
+            "u": [
+              -0.0001,
+              0.0
+            ],
+            "v": [
+              0.096,
+              0.0
+            ],
+            "x": [
+              1.819e-06,
+              0.0
+            ],
+            "w": [
+              0.0004,
+              0.0
+            ],
+            "p": [
+              -0.8948,
+              0.0
+            ],
+            "y": [
+              -0.003044,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0
+            ],
+            "r": [
+              -0.1863,
+              0.0
+            ],
+            "z": [
+              -2.68e-05,
+              0.0
+            ],
+            "the": [
+              -0.0,
+              0.0
+            ],
+            "phi": [
+              -0.0704,
+              0.0
+            ],
+            "psi": [
+              -0.01438,
+              0.0
+            ]
+          },
+          "mode": "roll_subsidence",
+          "mode_label": "roll_subsidence"
+        },
+        {
+          "index": 2,
+          "lambda_real_per_s": -0.451483,
+          "lambda_imag_per_s": 4.86951,
+          "omega_n_rad_s": 4.8903951312127125,
+          "zeta": 0.09232035201377316,
+          "conjugate_pair": true,
+          "period_s": 1.2903116139364301,
+          "tau_s": 2.2149228210143015,
+          "t_half_s": 1.5352675085439436,
+          "t_double_s": null,
+          "dominant_states": [
+            "v",
+            "r",
+            "p"
+          ],
+          "dominant_magnitudes": {
+            "v": 1.172961798184408,
+            "r": 0.45741889991560253,
+            "p": 0.3508068984498452
+          },
+          "eigenvector": {
+            "u": [
+              0.0,
+              0.0
+            ],
+            "v": [
+              0.2933,
+              -1.1357
+            ],
+            "x": [
+              3.256e-07,
+              -7.206e-06
+            ],
+            "w": [
+              0.0,
+              -0.0001
+            ],
+            "p": [
+              0.0022,
+              -0.3508
+            ],
+            "y": [
+              -0.02455,
+              -0.02441
+            ],
+            "q": [
+              -0.0001,
+              -0.0
+            ],
+            "r": [
+              0.4522,
+              0.0689
+            ],
+            "z": [
+              2.337e-05,
+              -3.837e-06
+            ],
+            "the": [
+              -0.0,
+              0.0
+            ],
+            "phi": [
+              0.0707,
+              0.0062
+            ],
+            "psi": [
+              -0.005537,
+              0.0942
+            ]
+          },
+          "mode": "dutch_roll",
+          "mode_label": "dutch_roll"
+        },
+        {
+          "index": 4,
+          "lambda_real_per_s": -6.53027,
+          "lambda_imag_per_s": 8.24237,
+          "omega_n_rad_s": 10.515754347159312,
+          "zeta": 0.6209987210060745,
+          "conjugate_pair": true,
+          "period_s": 0.762303234043071,
+          "tau_s": 0.1531330251275981,
+          "t_half_s": 0.10614372461780988,
+          "t_double_s": null,
+          "dominant_states": [
+            "w",
+            "q",
+            "u"
+          ],
+          "dominant_magnitudes": {
+            "w": 1.0723240228587625,
+            "q": 0.9333976323089748,
+            "u": 0.10824305982371342
+          },
+          "eigenvector": {
+            "u": [
+              0.0834,
+              -0.069
+            ],
+            "v": [
+              0.0004,
+              -0.0001
+            ],
+            "x": [
+              0.0034,
+              -0.003269
+            ],
+            "w": [
+              -0.592,
+              0.8941
+            ],
+            "p": [
+              0.0008,
+              0.0026
+            ],
+            "y": [
+              -1.034e-05,
+              -1.988e-05
+            ],
+            "q": [
+              0.8667,
+              0.3465
+            ],
+            "r": [
+              0.0001,
+              0.0006
+            ],
+            "z": [
+              0.04877,
+              0.06773
+            ],
+            "the": [
+              -0.0254,
+              -0.0851
+            ],
+            "phi": [
+              -0.0002,
+              0.0002
+            ],
+            "psi": [
+              -3.782e-05,
+              4.657e-05
+            ]
+          },
+          "mode": "short_period",
+          "mode_label": "short_period"
+        },
+        {
+          "index": 6,
+          "lambda_real_per_s": 0.0895053,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 0.0895053,
+          "zeta": -1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 11.172522744463178,
+          "t_half_s": null,
+          "t_double_s": 7.744202640066513,
+          "dominant_states": [
+            "psi",
+            "phi",
+            "r"
+          ],
+          "dominant_magnitudes": {
+            "psi": 8.665,
+            "phi": 0.8734,
+            "r": 0.7688
+          },
+          "eigenvector": {
+            "u": [
+              0.0002,
+              0.0
+            ],
+            "v": [
+              0.3336,
+              0.0
+            ],
+            "x": [
+              0.002041,
+              0.0
+            ],
+            "w": [
+              0.0,
+              0.0
+            ],
+            "p": [
+              0.024,
+              0.0
+            ],
+            "y": [
+              1054.0,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0
+            ],
+            "r": [
+              -0.7688,
+              0.0
+            ],
+            "z": [
+              1.043e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.8734,
+              0.0
+            ],
+            "psi": [
+              8.665,
+              0.0
+            ]
+          },
+          "mode": "spiral",
+          "mode_label": "spiral"
+        },
+        {
+          "index": 7,
+          "lambda_real_per_s": -0.00397609,
+          "lambda_imag_per_s": 1.0504,
+          "omega_n_rad_s": 1.0504075253403737,
+          "zeta": 0.0037852832391995564,
+          "conjugate_pair": true,
+          "period_s": 5.981707261214382,
+          "tau_s": 251.50336134242434,
+          "t_half_s": 174.32884581585057,
+          "t_double_s": null,
+          "dominant_states": [
+            "u",
+            "q",
+            "the"
+          ],
+          "dominant_magnitudes": {
+            "u": 7.398830810337536,
+            "q": 0.8392312255868463,
+            "the": 0.7989955319024006
+          },
+          "eigenvector": {
+            "u": [
+              5.8906,
+              4.477
+            ],
+            "v": [
+              -0.0031,
+              -0.0013
+            ],
+            "x": [
+              4.231,
+              -5.621
+            ],
+            "w": [
+              0.3674,
+              0.2146
+            ],
+            "p": [
+              0.0011,
+              0.0007
+            ],
+            "y": [
+              0.00307,
+              -0.01029
+            ],
+            "q": [
+              -0.7264,
+              -0.4203
+            ],
+            "r": [
+              0.0006,
+              -0.0013
+            ],
+            "z": [
+              6.916,
+              4.529
+            ],
+            "the": [
+              -0.3975,
+              0.6931
+            ],
+            "phi": [
+              -0.0005,
+              0.0011
+            ],
+            "psi": [
+              0.001203,
+              0.000559
+            ]
+          },
+          "mode": "phugoid",
+          "mode_label": "phugoid"
+        }
+      ],
+      "mil_reference_check": [
+        {
+          "mode": "roll_subsidence",
+          "mode_index": 1,
+          "value": 0.07651870499743663,
+          "reference": "MIL-F-8785C L1 class I: tau = 1/|sigma| < 1 s",
+          "pass": true
+        },
+        {
+          "mode": "dutch_roll",
+          "mode_index": 2,
+          "value": {
+            "zeta": 0.09232035201377316,
+            "zeta_omega_n": 0.45148299999999997
+          },
+          "reference": "MIL-F-8785C L1 class I: zeta >= 0.08, zeta*wn >= 0.15 rad/s",
+          "pass": true
+        },
+        {
+          "mode": "short_period",
+          "mode_index": 4,
+          "value": 0.6209987210060745,
+          "reference": "MIL-F-8785C L1 class I: 0.35 <= zeta <= 1.3",
+          "pass": true
+        },
+        {
+          "mode": "spiral",
+          "mode_index": 6,
+          "value": 7.744202640066513,
+          "reference": "MIL-F-8785C L1 class I: stable, or time to double > 12 s",
+          "pass": false
+        },
+        {
+          "mode": "phugoid",
+          "mode_index": 7,
+          "value": 0.0037852832391995564,
+          "reference": "MIL-F-8785C L1 class I: zeta > 0.04",
+          "pass": false
+        }
+      ],
+      "modes_the0": [
+        {
+          "index": 1,
+          "lambda_real_per_s": -13.0648,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 13.0648,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 0.07654154675157676,
+          "t_half_s": 0.05305455732655267,
+          "t_double_s": null,
+          "dominant_states": [
+            "p",
+            "r",
+            "v"
+          ],
+          "dominant_magnitudes": {
+            "p": 0.8949,
+            "r": 0.1864,
+            "v": 0.0952
+          },
+          "eigenvector": {
+            "u": [
+              -0.0001,
+              0.0
+            ],
+            "v": [
+              0.0952,
+              0.0
+            ],
+            "x": [
+              5.336e-06,
+              0.0
+            ],
+            "w": [
+              0.0004,
+              0.0
+            ],
+            "p": [
+              -0.8949,
+              0.0
+            ],
+            "y": [
+              -0.002971,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0
+            ],
+            "r": [
+              -0.1864,
+              0.0
+            ],
+            "z": [
+              -2.633e-05,
+              0.0
+            ],
+            "the": [
+              -0.0,
+              0.0
+            ],
+            "phi": [
+              -0.0685,
+              0.0
+            ],
+            "psi": [
+              -0.01427,
+              0.0
+            ]
+          },
+          "mode": "roll_subsidence"
+        },
+        {
+          "index": 2,
+          "lambda_real_per_s": -0.401916,
+          "lambda_imag_per_s": 4.85955,
+          "omega_n_rad_s": 4.876142191687604,
+          "zeta": 0.08242499586766547,
+          "conjugate_pair": true,
+          "period_s": 1.2929562011255336,
+          "tau_s": 2.4880820868042077,
+          "t_half_s": 1.7246070834700418,
+          "t_double_s": null,
+          "dominant_states": [
+            "v",
+            "r",
+            "p"
+          ],
+          "dominant_magnitudes": {
+            "v": 1.5437446420959653,
+            "r": 0.6021298531047934,
+            "p": 0.4596655523312575
+          },
+          "eigenvector": {
+            "u": [
+              -0.0,
+              0.0
+            ],
+            "v": [
+              0.7184,
+              1.3664
+            ],
+            "x": [
+              8.333e-06,
+              4.432e-06
+            ],
+            "w": [
+              0.0,
+              0.0001
+            ],
+            "p": [
+              0.3059,
+              0.3431
+            ],
+            "y": [
+              0.04123,
+              -0.001452
+            ],
+            "q": [
+              0.0001,
+              -0.0001
+            ],
+            "r": [
+              -0.5056,
+              0.327
+            ],
+            "z": [
+              -1.955e-05,
+              2.4e-05
+            ],
+            "the": [
+              -0.0,
+              -0.0
+            ],
+            "phi": [
+              -0.0649,
+              0.0683
+            ],
+            "psi": [
+              -0.07539,
+              -0.09781
+            ]
+          },
+          "mode": "dutch_roll"
+        },
+        {
+          "index": 4,
+          "lambda_real_per_s": -6.48719,
+          "lambda_imag_per_s": 8.20803,
+          "omega_n_rad_s": 10.462093030412223,
+          "zeta": 0.6200661742485379,
+          "conjugate_pair": true,
+          "period_s": 0.7654924881097639,
+          "tau_s": 0.15414994782024266,
+          "t_half_s": 0.10684860171506388,
+          "t_double_s": null,
+          "dominant_states": [
+            "w",
+            "q",
+            "u"
+          ],
+          "dominant_magnitudes": {
+            "w": 1.0564514612607623,
+            "q": 0.92415481387049,
+            "u": 0.10633249738438387
+          },
+          "eigenvector": {
+            "u": [
+              -0.0422,
+              -0.0976
+            ],
+            "v": [
+              -0.0,
+              -0.0004
+            ],
+            "x": [
+              -0.01239,
+              -0.0006536
+            ],
+            "w": [
+              0.6812,
+              0.8075
+            ],
+            "p": [
+              0.0027,
+              -0.0
+            ],
+            "y": [
+              -2.157e-05,
+              4.002e-06
+            ],
+            "q": [
+              0.5736,
+              -0.7246
+            ],
+            "r": [
+              0.0006,
+              0.0
+            ],
+            "z": [
+              0.07721,
+              -0.02666
+            ],
+            "the": [
+              -0.0883,
+              -0.0001
+            ],
+            "phi": [
+              0.0002,
+              0.0002
+            ],
+            "psi": [
+              3.306e-05,
+              4.876e-05
+            ]
+          },
+          "mode": "short_period"
+        },
+        {
+          "index": 6,
+          "lambda_real_per_s": -0.0135078,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 0.0135078,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 74.03130043382342,
+          "t_half_s": 51.31458716889096,
+          "t_double_s": null,
+          "dominant_states": [
+            "psi",
+            "phi",
+            "r"
+          ],
+          "dominant_magnitudes": {
+            "psi": 58.19,
+            "phi": 0.8774,
+            "r": 0.786
+          },
+          "eigenvector": {
+            "u": [
+              -0.0002,
+              0.0
+            ],
+            "v": [
+              -0.2987,
+              0.0
+            ],
+            "x": [
+              0.01324,
+              0.0
+            ],
+            "w": [
+              -0.0,
+              0.0
+            ],
+            "p": [
+              -0.0119,
+              0.0
+            ],
+            "y": [
+              -47040.0,
+              0.0
+            ],
+            "q": [
+              -0.0,
+              0.0
+            ],
+            "r": [
+              0.786,
+              0.0
+            ],
+            "z": [
+              1.185e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              -0.8774,
+              0.0
+            ],
+            "psi": [
+              58.19,
+              0.0
+            ]
+          },
+          "mode": "spiral"
+        },
+        {
+          "index": 7,
+          "lambda_real_per_s": -0.0470587,
+          "lambda_imag_per_s": 1.05336,
+          "omega_n_rad_s": 1.054410646212229,
+          "zeta": 0.044630334650972554,
+          "conjugate_pair": true,
+          "period_s": 5.964898332174742,
+          "tau_s": 21.250055781396426,
+          "t_half_s": 14.729416251616497,
+          "t_double_s": null,
+          "dominant_states": [
+            "u",
+            "q",
+            "the"
+          ],
+          "dominant_magnitudes": {
+            "u": 9.09736710317881,
+            "q": 1.0483604008164369,
+            "the": 0.9942457241547483
+          },
+          "eigenvector": {
+            "u": [
+              8.9161,
+              -1.807
+            ],
+            "v": [
+              -0.0038,
+              0.0018
+            ],
+            "x": [
+              -3.38,
+              -7.924
+            ],
+            "w": [
+              0.4873,
+              -0.2231
+            ],
+            "p": [
+              0.0015,
+              -0.0006
+            ],
+            "y": [
+              -0.007701,
+              -0.01089
+            ],
+            "q": [
+              -1.0172,
+              0.2537
+            ],
+            "r": [
+              -0.0006,
+              -0.0016
+            ],
+            "z": [
+              9.483,
+              -3.82
+            ],
+            "the": [
+              0.2834,
+              0.953
+            ],
+            "phi": [
+              0.0006,
+              0.0014
+            ],
+            "psi": [
+              0.001513,
+              -0.000684
+            ]
+          },
+          "mode": "phugoid"
+        }
+      ],
+      "mil_reference_check_the0": [
+        {
+          "mode": "roll_subsidence",
+          "mode_index": 1,
+          "value": 0.07654154675157676,
+          "reference": "MIL-F-8785C L1 class I: tau = 1/|sigma| < 1 s",
+          "pass": true
+        },
+        {
+          "mode": "dutch_roll",
+          "mode_index": 2,
+          "value": {
+            "zeta": 0.08242499586766547,
+            "zeta_omega_n": 0.401916
+          },
+          "reference": "MIL-F-8785C L1 class I: zeta >= 0.08, zeta*wn >= 0.15 rad/s",
+          "pass": true
+        },
+        {
+          "mode": "short_period",
+          "mode_index": 4,
+          "value": 0.6200661742485379,
+          "reference": "MIL-F-8785C L1 class I: 0.35 <= zeta <= 1.3",
+          "pass": true
+        },
+        {
+          "mode": "spiral",
+          "mode_index": 6,
+          "value": "stable",
+          "reference": "MIL-F-8785C L1 class I: stable, or time to double > 12 s",
+          "pass": true
+        },
+        {
+          "mode": "phugoid",
+          "mode_index": 7,
+          "value": 0.044630334650972554,
+          "reference": "MIL-F-8785C L1 class I: zeta > 0.04",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "xbatt159_V17",
+      "battery_x_mm": 159.0,
+      "V_ms": 17.0,
+      "mass_kg": 0.9020130412538163,
+      "mass_file": "analysis/avl/fw1.mass",
+      "cg_m": [
+        0.18868579002459465,
+        0.00022725858206818715,
+        -0.002802755959595308
+      ],
+      "inertia_diag_kgm2": {
+        "Ixx": 0.05756580140094063,
+        "Iyy": 0.010474232534789912,
+        "Izz": 0.06726516312415902
+      },
+      "CL_target": 0.19228169805438505,
+      "trim": {
+        "alpha_deg": 3.53522,
+        "elevator_deg": 3.94212,
+        "aileron_deg": 0.0,
+        "CL": 0.19228,
+        "CD": 0.01237,
+        "e": 0.7582
+      },
+      "the_deg": 3.53522,
+      "modes": [
+        {
+          "index": 1,
+          "lambda_real_per_s": -20.1413,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 20.1413,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 0.049649228202747586,
+          "t_half_s": 0.03441422254571181,
+          "t_double_s": null,
+          "dominant_states": [
+            "p",
+            "r",
+            "phi"
+          ],
+          "dominant_magnitudes": {
+            "p": 0.8254,
+            "r": 0.0712,
+            "phi": 0.0412
+          },
+          "eigenvector": {
+            "u": [
+              0.0,
+              0.0
+            ],
+            "v": [
+              -0.0369,
+              0.0
+            ],
+            "x": [
+              -5.053e-07,
+              0.0
+            ],
+            "w": [
+              -0.0003,
+              0.0
+            ],
+            "p": [
+              0.8254,
+              0.0
+            ],
+            "y": [
+              0.0009852,
+              0.0
+            ],
+            "q": [
+              -0.0,
+              0.0
+            ],
+            "r": [
+              0.0712,
+              0.0
+            ],
+            "z": [
+              1.621e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.0412,
+              0.0
+            ],
+            "psi": [
+              0.003541,
+              0.0
+            ]
+          },
+          "mode": "roll_subsidence",
+          "mode_label": "roll_subsidence"
+        },
+        {
+          "index": 2,
+          "lambda_real_per_s": -0.705215,
+          "lambda_imag_per_s": 6.34152,
+          "omega_n_rad_s": 6.380611577789781,
+          "zeta": 0.11052467171873886,
+          "conjugate_pair": true,
+          "period_s": 0.9908011497526754,
+          "tau_s": 1.4180072743773176,
+          "t_half_s": 0.9828877442481304,
+          "t_double_s": null,
+          "dominant_states": [
+            "v",
+            "r",
+            "p"
+          ],
+          "dominant_magnitudes": {
+            "v": 1.0177941343906438,
+            "r": 0.36849097682304244,
+            "p": 0.16929515645759036
+          },
+          "eigenvector": {
+            "u": [
+              0.0,
+              0.0
+            ],
+            "v": [
+              -0.0767,
+              -1.0149
+            ],
+            "x": [
+              5.845e-08,
+              -1.412e-06
+            ],
+            "w": [
+              0.0,
+              -0.0
+            ],
+            "p": [
+              -0.0559,
+              -0.1598
+            ],
+            "y": [
+              -0.009066,
+              -0.01624
+            ],
+            "q": [
+              -0.0,
+              -0.0
+            ],
+            "r": [
+              0.3664,
+              -0.0392
+            ],
+            "z": [
+              1.004e-05,
+              4.768e-07
+            ],
+            "the": [
+              -0.0,
+              0.0
+            ],
+            "phi": [
+              0.0247,
+              -0.008
+            ],
+            "psi": [
+              0.01247,
+              0.0565
+            ]
+          },
+          "mode": "dutch_roll",
+          "mode_label": "dutch_roll"
+        },
+        {
+          "index": 4,
+          "lambda_real_per_s": -10.1013,
+          "lambda_imag_per_s": 12.4777,
+          "omega_n_rad_s": 16.053948392218036,
+          "zeta": 0.6292096967806678,
+          "conjugate_pair": true,
+          "period_s": 0.5035531634179045,
+          "tau_s": 0.09899715878154297,
+          "t_half_s": 0.06861960149287173,
+          "t_double_s": null,
+          "dominant_states": [
+            "w",
+            "q",
+            "the"
+          ],
+          "dominant_magnitudes": {
+            "w": 1.1751899803861503,
+            "q": 1.0064292225487097,
+            "the": 0.06266625886392134
+          },
+          "eigenvector": {
+            "u": [
+              -0.0451,
+              -0.0386
+            ],
+            "v": [
+              -0.0001,
+              -0.0002
+            ],
+            "x": [
+              -0.00131,
+              -0.0006619
+            ],
+            "w": [
+              1.0782,
+              0.4675
+            ],
+            "p": [
+              0.0029,
+              -0.0013
+            ],
+            "y": [
+              -5.36e-06,
+              5.603e-06
+            ],
+            "q": [
+              0.1983,
+              -0.9867
+            ],
+            "r": [
+              0.0003,
+              -0.0001
+            ],
+            "z": [
+              0.04135,
+              -0.04428
+            ],
+            "the": [
+              -0.0555,
+              0.0291
+            ],
+            "phi": [
+              0.0002,
+              0.0001
+            ],
+            "psi": [
+              1.619e-05,
+              7.386e-06
+            ]
+          },
+          "mode": "short_period",
+          "mode_label": "short_period"
+        },
+        {
+          "index": 6,
+          "lambda_real_per_s": 0.0178049,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 0.0178049,
+          "zeta": -1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 56.16431431796865,
+          "t_half_s": null,
+          "t_double_s": 38.93013611758254,
+          "dominant_states": [
+            "psi",
+            "phi",
+            "r"
+          ],
+          "dominant_magnitudes": {
+            "psi": 31.05,
+            "phi": 0.9598,
+            "r": 0.5518
+          },
+          "eigenvector": {
+            "u": [
+              0.0001,
+              0.0
+            ],
+            "v": [
+              0.1869,
+              0.0
+            ],
+            "x": [
+              0.007179,
+              0.0
+            ],
+            "w": [
+              0.0,
+              0.0
+            ],
+            "p": [
+              0.017,
+              0.0
+            ],
+            "y": [
+              29600.0,
+              0.0
+            ],
+            "q": [
+              0.0,
+              0.0
+            ],
+            "r": [
+              -0.5518,
+              0.0
+            ],
+            "z": [
+              1.91e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.9598,
+              0.0
+            ],
+            "psi": [
+              31.05,
+              0.0
+            ]
+          },
+          "mode": "spiral",
+          "mode_label": "spiral"
+        },
+        {
+          "index": 7,
+          "lambda_real_per_s": -0.0268459,
+          "lambda_imag_per_s": 0.675689,
+          "omega_n_rad_s": 0.6762220989200294,
+          "zeta": 0.03969982649616841,
+          "conjugate_pair": true,
+          "period_s": 9.29893087970884,
+          "tau_s": 37.24963588480923,
+          "t_half_s": 25.819480090440077,
+          "t_double_s": null,
+          "dominant_states": [
+            "u",
+            "the",
+            "q"
+          ],
+          "dominant_magnitudes": {
+            "u": 6.982208373430287,
+            "the": 0.48317940767379564,
+            "q": 0.3266840216478302
+          },
+          "eigenvector": {
+            "u": [
+              3.3536,
+              6.1241
+            ],
+            "v": [
+              -0.0007,
+              -0.0008
+            ],
+            "x": [
+              8.852,
+              -5.315
+            ],
+            "w": [
+              0.1085,
+              0.1804
+            ],
+            "p": [
+              0.0004,
+              0.0006
+            ],
+            "y": [
+              0.0161,
+              -0.01612
+            ],
+            "q": [
+              -0.1719,
+              -0.2778
+            ],
+            "r": [
+              0.0005,
+              -0.0004
+            ],
+            "z": [
+              6.902,
+              9.947
+            ],
+            "the": [
+              -0.4005,
+              0.2703
+            ],
+            "phi": [
+              -0.0009,
+              0.0006
+            ],
+            "psi": [
+              0.0006065,
+              0.0007523
+            ]
+          },
+          "mode": "phugoid",
+          "mode_label": "phugoid"
+        }
+      ],
+      "mil_reference_check": [
+        {
+          "mode": "roll_subsidence",
+          "mode_index": 1,
+          "value": 0.049649228202747586,
+          "reference": "MIL-F-8785C L1 class I: tau = 1/|sigma| < 1 s",
+          "pass": true
+        },
+        {
+          "mode": "dutch_roll",
+          "mode_index": 2,
+          "value": {
+            "zeta": 0.11052467171873886,
+            "zeta_omega_n": 0.705215
+          },
+          "reference": "MIL-F-8785C L1 class I: zeta >= 0.08, zeta*wn >= 0.15 rad/s",
+          "pass": true
+        },
+        {
+          "mode": "short_period",
+          "mode_index": 4,
+          "value": 0.6292096967806678,
+          "reference": "MIL-F-8785C L1 class I: 0.35 <= zeta <= 1.3",
+          "pass": true
+        },
+        {
+          "mode": "spiral",
+          "mode_index": 6,
+          "value": 38.93013611758254,
+          "reference": "MIL-F-8785C L1 class I: stable, or time to double > 12 s",
+          "pass": true
+        },
+        {
+          "mode": "phugoid",
+          "mode_index": 7,
+          "value": 0.03969982649616841,
+          "reference": "MIL-F-8785C L1 class I: zeta > 0.04",
+          "pass": false
+        }
+      ],
+      "modes_the0": [
+        {
+          "index": 1,
+          "lambda_real_per_s": -20.141,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 20.141,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 0.049649967727520984,
+          "t_half_s": 0.03441473514522344,
+          "t_double_s": null,
+          "dominant_states": [
+            "p",
+            "r",
+            "phi"
+          ],
+          "dominant_magnitudes": {
+            "p": 0.8254,
+            "r": 0.0712,
+            "phi": 0.041
+          },
+          "eigenvector": {
+            "u": [
+              0.0,
+              0.0
+            ],
+            "v": [
+              -0.0368,
+              0.0
+            ],
+            "x": [
+              -1.504e-06,
+              0.0
+            ],
+            "w": [
+              -0.0003,
+              0.0
+            ],
+            "p": [
+              0.8254,
+              0.0
+            ],
+            "y": [
+              0.0009817,
+              0.0
+            ],
+            "q": [
+              -0.0,
+              0.0
+            ],
+            "r": [
+              0.0712,
+              0.0
+            ],
+            "z": [
+              1.615e-05,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.041,
+              0.0
+            ],
+            "psi": [
+              0.003535,
+              0.0
+            ]
+          },
+          "mode": "roll_subsidence"
+        },
+        {
+          "index": 2,
+          "lambda_real_per_s": -0.688264,
+          "lambda_imag_per_s": 6.33923,
+          "omega_n_rad_s": 6.376483696097403,
+          "zeta": 0.10793785929716058,
+          "conjugate_pair": true,
+          "period_s": 0.9911590693474738,
+          "tau_s": 1.4529308521148863,
+          "t_half_s": 1.0070949236919922,
+          "t_double_s": null,
+          "dominant_states": [
+            "v",
+            "r",
+            "p"
+          ],
+          "dominant_magnitudes": {
+            "v": 1.3683582023724636,
+            "r": 0.4955162964020457,
+            "p": 0.22735945109011851
+          },
+          "eigenvector": {
+            "u": [
+              0.0,
+              0.0
+            ],
+            "v": [
+              -0.4144,
+              -1.3041
+            ],
+            "x": [
+              -1.159e-06,
+              -1.72e-06
+            ],
+            "w": [
+              0.0,
+              -0.0
+            ],
+            "p": [
+              -0.1224,
+              -0.1916
+            ],
+            "y": [
+              -0.01612,
+              -0.01765
+            ],
+            "q": [
+              -0.0,
+              -0.0
+            ],
+            "r": [
+              0.4678,
+              -0.1634
+            ],
+            "z": [
+              1.326e-05,
+              -2.441e-06
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              0.0278,
+              -0.0223
+            ],
+            "psi": [
+              0.03339,
+              0.07017
+            ]
+          },
+          "mode": "dutch_roll"
+        },
+        {
+          "index": 4,
+          "lambda_real_per_s": -10.0885,
+          "lambda_imag_per_s": 12.4673,
+          "omega_n_rad_s": 16.0378116194199,
+          "zeta": 0.6290446751341071,
+          "conjugate_pair": true,
+          "period_s": 0.5039732185139996,
+          "tau_s": 0.09912276354264757,
+          "t_half_s": 0.06870666407889629,
+          "t_double_s": null,
+          "dominant_states": [
+            "w",
+            "q",
+            "the"
+          ],
+          "dominant_magnitudes": {
+            "w": 1.1715348949135063,
+            "q": 1.0042806878557409,
+            "the": 0.06259792328823696
+          },
+          "eigenvector": {
+            "u": [
+              -0.0487,
+              -0.0335
+            ],
+            "v": [
+              -0.0001,
+              -0.0001
+            ],
+            "x": [
+              -0.003616,
+              0.002451
+            ],
+            "w": [
+              1.118,
+              0.3501
+            ],
+            "p": [
+              0.0027,
+              -0.0016
+            ],
+            "y": [
+              -4.734e-06,
+              6.104e-06
+            ],
+            "q": [
+              0.0937,
+              -0.9999
+            ],
+            "r": [
+              0.0002,
+              -0.0002
+            ],
+            "z": [
+              0.03634,
+              -0.04812
+            ],
+            "the": [
+              -0.0521,
+              0.0347
+            ],
+            "phi": [
+              0.0002,
+              0.0001
+            ],
+            "psi": [
+              1.68e-05,
+              5.637e-06
+            ]
+          },
+          "mode": "short_period"
+        },
+        {
+          "index": 6,
+          "lambda_real_per_s": -0.0163618,
+          "lambda_imag_per_s": 0.0,
+          "omega_n_rad_s": 0.0163618,
+          "zeta": 1.0,
+          "conjugate_pair": false,
+          "period_s": null,
+          "tau_s": 61.11796990551162,
+          "t_half_s": 42.363748521552964,
+          "t_double_s": null,
+          "dominant_states": [
+            "psi",
+            "phi",
+            "r"
+          ],
+          "dominant_magnitudes": {
+            "psi": 33.88,
+            "phi": 0.9609,
+            "r": 0.5543
+          },
+          "eigenvector": {
+            "u": [
+              -0.0001,
+              0.0
+            ],
+            "v": [
+              -0.1795,
+              0.0
+            ],
+            "x": [
+              0.007641,
+              0.0
+            ],
+            "w": [
+              -0.0,
+              0.0
+            ],
+            "p": [
+              -0.0157,
+              0.0
+            ],
+            "y": [
+              -35180.0,
+              0.0
+            ],
+            "q": [
+              -0.0,
+              0.0
+            ],
+            "r": [
+              0.5543,
+              0.0
+            ],
+            "z": [
+              -7.117e-06,
+              0.0
+            ],
+            "the": [
+              0.0,
+              0.0
+            ],
+            "phi": [
+              -0.9609,
+              0.0
+            ],
+            "psi": [
+              33.88,
+              0.0
+            ]
+          },
+          "mode": "spiral"
+        },
+        {
+          "index": 7,
+          "lambda_real_per_s": -0.0396868,
+          "lambda_imag_per_s": 0.67646,
+          "omega_n_rad_s": 0.6776231797202926,
+          "zeta": 0.05856765409999966,
+          "conjugate_pair": true,
+          "period_s": 9.28833235842413,
+          "tau_s": 25.197294818428293,
+          "t_half_s": 17.465433861131288,
+          "t_double_s": null,
+          "dominant_states": [
+            "u",
+            "the",
+            "q"
+          ],
+          "dominant_magnitudes": {
+            "u": 14.118989137328494,
+            "the": 0.9793096803361029,
+            "q": 0.6636293317809272
+          },
+          "eigenvector": {
+            "u": [
+              13.7375,
+              -3.2599
+            ],
+            "v": [
+              -0.002,
+              0.001
+            ],
+            "x": [
+              -7.405,
+              -19.42
+            ],
+            "w": [
+              0.4057,
+              -0.1316
+            ],
+            "p": [
+              0.0014,
+              -0.0004
+            ],
+            "y": [
+              -0.02377,
+              -0.03946
+            ],
+            "q": [
+              -0.6433,
+              0.163
+            ],
+            "r": [
+              -0.0005,
+              -0.0012
+            ],
+            "z": [
+              22.67,
+              -9.348
+            ],
+            "the": [
+              0.2957,
+              0.9336
+            ],
+            "phi": [
+              0.0007,
+              0.002
+            ],
+            "psi": [
+              0.001793,
+              -0.0007896
+            ]
+          },
+          "mode": "phugoid"
+        }
+      ],
+      "mil_reference_check_the0": [
+        {
+          "mode": "roll_subsidence",
+          "mode_index": 1,
+          "value": 0.049649967727520984,
+          "reference": "MIL-F-8785C L1 class I: tau = 1/|sigma| < 1 s",
+          "pass": true
+        },
+        {
+          "mode": "dutch_roll",
+          "mode_index": 2,
+          "value": {
+            "zeta": 0.10793785929716058,
+            "zeta_omega_n": 0.688264
+          },
+          "reference": "MIL-F-8785C L1 class I: zeta >= 0.08, zeta*wn >= 0.15 rad/s",
+          "pass": true
+        },
+        {
+          "mode": "short_period",
+          "mode_index": 4,
+          "value": 0.6290446751341071,
+          "reference": "MIL-F-8785C L1 class I: 0.35 <= zeta <= 1.3",
+          "pass": true
+        },
+        {
+          "mode": "spiral",
+          "mode_index": 6,
+          "value": "stable",
+          "reference": "MIL-F-8785C L1 class I: stable, or time to double > 12 s",
+          "pass": true
+        },
+        {
+          "mode": "phugoid",
+          "mode_index": 7,
+          "value": 0.05856765409999966,
+          "reference": "MIL-F-8785C L1 class I: zeta > 0.04",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

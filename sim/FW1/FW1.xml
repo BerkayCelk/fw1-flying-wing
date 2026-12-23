@@ -1,0 +1,977 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="http://jsbsim.sourceforge.net/JSBSim.xsl"?>
+<!--
+  FW-1 flying wing (1400 mm span, single pusher prop, 2 elevons, 2 tip fins)
+  JSBSim 1.3.3 FDM, generated for use with FlightGear.
+
+  Frame conventions
+  JSBSim structural frame: x aft, y right (starboard), z up, origin = root
+  leading edge at the symmetry plane. This is identical to the CAD axes.
+  Internal body frame (x fwd, y right, z down) is handled by JSBSim.
+
+  Sources
+  - geometry / mass:  params.yaml, analysis/results/mass_properties.json (jsbsim block)
+  - aero derivatives: analysis/results/avl_derivatives.json (AVL 3.40, trimmed column)
+  - propulsion:       analysis/results/propulsion.json  (ESTIMATE, no bench data)
+  - airfoil:          analysis/results/airfoil_polars/s5010_Re200000.csv (XFOIL)
+
+  AERORP is placed at x = 0.1907 m, identical to the AVL Xref, so the AVL
+  Cm0/Cm_alpha values are used directly with no reference-point conversion.
+-->
+<fdm_config name="FW-1" version="2.0" release="ALPHA"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://jsbsim.sourceforge.net/JSBSim.xsd">
+
+  <fileheader>
+    <author>FW-1 project</author>
+    <license licenseName="MIT License"/>
+    <description>
+      FW-1 1400 mm swept flying wing, LW-PLA, 0.902 kg, 3S/2200 mAh, 9x6E pusher.
+    </description>
+    <note>
+      Linear aerodynamics from AVL stability/control derivatives evaluated at
+      the 13 m/s level-flight trim point, with a separately labelled stall
+      model. Propulsion is an ESTIMATE from analysis/results/propulsion.json
+      (motor-constant model + generic APC Ct/Cp); bench data are not available.
+      It is applied as EXTERNAL REACTIONS (a thrust force and a motor-torque
+      moment, each a function of throttle and airspeed) rather than as a JSBSim
+      engine, because FlightGear rejects the brushless/electric engine types and
+      the electric engine diverges at zero rpm.  There is no fuel or battery
+      state.  This model is for simulation development, not for flight release.
+    </note>
+    <reference refID="1" author="FW-1 project" title="analysis/results/avl_derivatives.md"/>
+    <reference refID="2" author="FW-1 project" title="analysis/results/propulsion.md"/>
+  </fileheader>
+
+  <metrics>
+    <wingarea unit="M2"> 0.25998 </wingarea>
+    <wingspan unit="M">  1.400 </wingspan>
+    <chord unit="M">     0.192578 </chord>
+
+    <!-- AERORP = AVL Xref (0.1907 m aft of root LE), AVL Cm values used directly -->
+    <location name="AERORP" unit="M">
+      <x> 0.190700 </x>
+      <y> 0.000000 </y>
+      <z> 0.000000 </z>
+    </location>
+
+    <!-- FPV camera position ("pilot eye") -->
+    <location name="EYEPOINT" unit="M">
+      <x> -0.060000 </x>
+      <y>  0.000000 </y>
+      <z> -0.012000 </z>
+    </location>
+
+    <!-- Visual reference point = CAD origin (root LE at symmetry plane) -->
+    <location name="VRP" unit="M">
+      <x> 0.000000 </x>
+      <y> 0.000000 </y>
+      <z> 0.000000 </z>
+    </location>
+  </metrics>
+
+  <!--
+    Mass and balance (analysis/results/mass_properties.json, jsbsim block).
+    negated_crossproduct_inertia="false": ixy/ixz/iyz are the raw products
+    integral(x*y dm) etc. in the structural frame.
+
+    The battery (172 g) is a separate point mass at its CAD position so the
+    tray can be moved (x = 0.139 / 0.159 / 0.179 m) without editing the file
+    structure. The inertia below is the EMPTY airframe tensor about the EMPTY
+    CG (0.730013 kg at x = 0.195680 m). JSBSim adds the battery's parallel-axis
+    term about the combined CG; the resulting total tensor about the combined
+    CG (0.188686, 0.000227, -0.002803 m) reproduces mass_properties.json.
+  -->
+  <mass_balance negated_crossproduct_inertia="false">
+    <ixx unit="KG*M2"> 0.05748855283303 </ixx>
+    <iyy unit="KG*M2"> 0.01021264936438 </iyy>
+    <izz unit="KG*M2"> 0.06707492352458 </izz>
+    <ixy unit="KG*M2"> -0.00002775558771 </ixy>
+    <ixz unit="KG*M2">  0.00081524962744 </ixz>
+    <iyz unit="KG*M2"> -0.00001727653866 </iyz>
+
+    <emptywt unit="KG"> 0.730013041 </emptywt>
+
+    <location name="CG" unit="M">
+      <x> 0.195680125 </x>
+      <y> 0.001105446 </y>
+      <z> 0.001602543 </z>
+    </location>
+
+    <!-- Gens ace 3S 2200 mAh, CAD item BATTERY (x/y/z from mass_properties.json) -->
+    <pointmass name="BATTERY">
+      <weight unit="KG"> 0.172000 </weight>
+      <location unit="M">
+        <x> 0.159000 </x>
+        <y> -0.003500 </y>
+        <z> -0.021500 </z>
+      </location>
+    </pointmass>
+  </mass_balance>
+
+  <!--
+    Ground reactions - belly landing, no gear.
+    Contact z levels: pod bottom hatch plates at z = -0.037 m (CAD HATCH_F /
+    HATCH_R, centroid z -36.19 mm); wing-tip lower surface at z = +0.008 m;
+    fin tips at z = +0.165 m (AVL fin tip station).
+    Spring/damping sized for a 0.9 kg airframe at the 120 Hz FDM rate: the
+    original 3 N/mm spring with 100 N/(m/s) damping gave a contact mode near
+    the explicit integration limit (the pitch/roll inertia is about
+    0.01 kg m2, so a 0.23 m contact arm turns a modest damping force into a
+    huge angular acceleration) and a hard landing diverged to NaN in pip
+    JSBSim and in FlightGear.  300 N/m with 10 N/(m/s) damping is stable at
+    120 Hz (static belly compression about 2.5 cm) and survives a 7.7 m/s
+    nose-down impact.
+    Friction: dry grass (static 0.5 / dynamic 0.4), rolling 0.03.
+  -->
+  <ground_reactions>
+    <contact type="STRUCTURE" name="BELLY_FRONT">
+      <location unit="M">
+        <x> 0.005000 </x>
+        <y> 0.000000 </y>
+        <z> -0.037000 </z>
+      </location>
+      <static_friction>  0.50 </static_friction>
+      <dynamic_friction> 0.40 </dynamic_friction>
+      <spring_coeff unit="N/M">      300.0 </spring_coeff>
+      <damping_coeff unit="N/M/SEC">  10.0 </damping_coeff>
+      <damping_coeff_rebound unit="N/M/SEC">  20.0 </damping_coeff_rebound>
+    </contact>
+
+    <contact type="STRUCTURE" name="BELLY_REAR">
+      <location unit="M">
+        <x> 0.230000 </x>
+        <y> 0.000000 </y>
+        <z> -0.037000 </z>
+      </location>
+      <static_friction>  0.50 </static_friction>
+      <dynamic_friction> 0.40 </dynamic_friction>
+      <spring_coeff unit="N/M">      300.0 </spring_coeff>
+      <damping_coeff unit="N/M/SEC">  10.0 </damping_coeff>
+      <damping_coeff_rebound unit="N/M/SEC">  20.0 </damping_coeff_rebound>
+    </contact>
+
+    <!-- Wing tip lower surface, x = tip LE 0.3414 m + 0.06 m chord station -->
+    <contact type="STRUCTURE" name="WINGTIP_L">
+      <location unit="M">
+        <x> 0.400000 </x>
+        <y> -0.700000 </y>
+        <z> 0.008000 </z>
+      </location>
+      <static_friction>  0.40 </static_friction>
+      <dynamic_friction> 0.30 </dynamic_friction>
+      <spring_coeff unit="N/M">      300.0 </spring_coeff>
+      <damping_coeff unit="N/M/SEC">  10.0 </damping_coeff>
+    </contact>
+
+    <contact type="STRUCTURE" name="WINGTIP_R">
+      <location unit="M">
+        <x> 0.400000 </x>
+        <y> 0.700000 </y>
+        <z> 0.008000 </z>
+      </location>
+      <static_friction>  0.40 </static_friction>
+      <dynamic_friction> 0.30 </dynamic_friction>
+      <spring_coeff unit="N/M">      300.0 </spring_coeff>
+      <damping_coeff unit="N/M/SEC">  10.0 </damping_coeff>
+    </contact>
+
+    <!-- Fin tips (AVL tip LE x = 0.4367 m, z = 0.165 m) -->
+    <contact type="STRUCTURE" name="FIN_L">
+      <location unit="M">
+        <x> 0.450000 </x>
+        <y> -0.700500 </y>
+        <z> 0.165000 </z>
+      </location>
+      <static_friction>  0.40 </static_friction>
+      <dynamic_friction> 0.30 </dynamic_friction>
+      <spring_coeff unit="N/M">      300.0 </spring_coeff>
+      <damping_coeff unit="N/M/SEC">  10.0 </damping_coeff>
+    </contact>
+
+    <contact type="STRUCTURE" name="FIN_R">
+      <location unit="M">
+        <x> 0.450000 </x>
+        <y> 0.700500 </y>
+        <z> 0.165000 </z>
+      </location>
+      <static_friction>  0.40 </static_friction>
+      <dynamic_friction> 0.30 </dynamic_friction>
+      <spring_coeff unit="N/M">      300.0 </spring_coeff>
+      <damping_coeff unit="N/M/SEC">  10.0 </damping_coeff>
+    </contact>
+  </ground_reactions>
+
+  <!--
+    Propulsion - pusher, modelled WITHOUT a JSBSim engine so that the model
+    loads in both pip jsbsim 1.3.3 and the JSBSim embedded in FlightGear
+    2024.1.7.  FG rejects <brushless_dc_motor> ("Unknown engine type"), and
+    <electric_engine> NaNs at zero rpm; both were removed.
+
+    Thrust, motor reaction torque and the propeller rpm are external reactions:
+      thrust       force at structural x = +0.305 m, direction body +x
+      motor-torque couple about body x (negative = roll left)
+      rpm-probe    zero-direction force that carries fcs/prop-rpm
+    All three magnitudes are functions of throttle and airspeed, tabulated
+    from the same ESTIMATE as before (analysis/propulsion.json: SunnySky
+    X2212 V3 980KV, 3S 11.1 V nominal, 9x6E, Ct(J)/Cp(J) linear decay),
+    solved for the motor/prop equilibrium at each grid point.
+    Static full throttle: 7.79 N, 8937 rpm, 0.1485 N*m.
+    JSBSim external-reaction magnitudes use the model force units, so the
+    thrust table is in lbf and the torque table in lbf*ft.
+    Grid columns: V = 0, 3, 6, 9, 12, 15, 18, 21, 24 m/s (9.8 ... 78.7 ft/s).
+    The former sim/Engines/*.xml files are no longer referenced.
+  -->
+  <external_reactions>
+    <force name="thrust" frame="BODY">
+      <location unit="M">
+        <x> 0.305000 </x>
+        <y> 0.000000 </y>
+        <z> 0.000000 </z>
+      </location>
+      <direction>
+        <x> 1.0 </x>
+        <y> 0.0 </y>
+        <z> 0.0 </z>
+      </direction>
+      <function name="external_reactions/thrust/magnitude">
+        <description>Thrust T(throttle, V) in lbf, 2-D table from propulsion.json</description>
+        <table>
+          <independentVar lookup="row">fcs/throttle-cmd-norm</independentVar>
+          <independentVar lookup="column">velocities/vt-fps</independentVar>
+          <tableData>
+                  0.0       9.8      19.7      29.5      39.4      49.2      59.1      68.9      78.7
+            0.0   0.0000   -0.0052   -0.0210   -0.0471   -0.0838   -0.1309   -0.1886   -0.2566   -0.3352
+            0.1   0.0216   -0.0015   -0.0252   -0.0491   -0.0730   -0.0969   -0.1208   -0.1447   -0.1685
+            0.2   0.0884    0.0419   -0.0041   -0.0516   -0.1011   -0.1506   -0.2001   -0.2496   -0.2991
+            0.3   0.1951    0.1261    0.0586   -0.0090   -0.0782   -0.1309   -0.1886   -0.2566   -0.3352
+            0.4   0.3368    0.2462    0.1580    0.0705   -0.0175   -0.1075   -0.2031   -0.3039   -0.4046
+            0.5   0.5100    0.3985    0.2902    0.1834    0.0770   -0.0305   -0.1404   -0.2538   -0.3795
+            0.6   0.7114    0.5797    0.4518    0.3264    0.2020    0.0773   -0.0489   -0.1777   -0.3104
+            0.7   0.9385    0.7871    0.6403    0.4966    0.3546    0.2131    0.0709   -0.0732   -0.2203
+            0.8   1.1888    1.0185    0.8531    0.6916    0.5324    0.3745    0.2165    0.0573   -0.1041
+            0.9   1.4606    1.2717    1.0884    0.9094    0.7334    0.5593    0.3858    0.2118    0.0362
+            1.0   1.7521    1.5451    1.3442    1.1482    0.9558    0.7658    0.5770    0.3883    0.1987
+          </tableData>
+        </table>
+      </function>
+    </force>
+
+    <moment name="motor-torque" frame="BODY">
+      <direction>
+        <x> 1.0 </x>
+        <y> 0.0 </y>
+        <z> 0.0 </z>
+      </direction>
+      <function name="external_reactions/motor-torque/magnitude">
+        <description>Shaft torque Q(throttle, V) in lbf*ft; negated so positive throttle rolls left</description>
+        <product>
+          <value> -1.0 </value>
+          <table>
+            <independentVar lookup="row">fcs/throttle-cmd-norm</independentVar>
+            <independentVar lookup="column">velocities/vt-fps</independentVar>
+            <tableData>
+                    0.0       9.8      19.7      29.5      39.4      49.2      59.1      68.9      78.7
+              0.0   0.0000    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+              0.1   0.0013    0.0006    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+              0.2   0.0055    0.0048    0.0026    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000
+              0.3   0.0122    0.0115    0.0094    0.0060    0.0011    0.0000    0.0000    0.0000    0.0000
+              0.4   0.0211    0.0204    0.0184    0.0151    0.0104    0.0044    0.0000    0.0000    0.0000
+              0.5   0.0319    0.0312    0.0293    0.0261    0.0216    0.0158    0.0088    0.0006    0.0000
+              0.6   0.0445    0.0439    0.0420    0.0389    0.0345    0.0290    0.0222    0.0142    0.0050
+              0.7   0.0587    0.0581    0.0563    0.0532    0.0490    0.0436    0.0370    0.0293    0.0204
+              0.8   0.0743    0.0737    0.0720    0.0690    0.0649    0.0597    0.0533    0.0458    0.0371
+              0.9   0.0913    0.0908    0.0890    0.0862    0.0822    0.0771    0.0708    0.0635    0.0551
+              1.0   0.1095    0.1090    0.1073    0.1045    0.1006    0.0957    0.0896    0.0824    0.0742
+            </tableData>
+          </table>
+        </product>
+      </function>
+    </moment>
+
+    <!-- zero-direction force: evaluates the rpm table into fcs/prop-rpm -->
+    <force name="rpm-probe" frame="BODY">
+      <location unit="M">
+        <x> 0.000000 </x>
+        <y> 0.000000 </y>
+        <z> 0.000000 </z>
+      </location>
+      <direction>
+        <x> 0.0 </x>
+        <y> 0.0 </y>
+        <z> 0.0 </z>
+      </direction>
+      <function name="fcs/prop-rpm">
+        <description>Propeller rpm(throttle, V) for the FlightGear animation</description>
+        <table>
+          <independentVar lookup="row">fcs/throttle-cmd-norm</independentVar>
+          <independentVar lookup="column">velocities/vt-fps</independentVar>
+          <tableData>
+                  0.0       9.8      19.7      29.5      39.4      49.2      59.1      68.9      78.7
+            0.0      0.0     759.2    1518.5    2277.7    3037.0    3796.2    4555.4    5314.7    6073.9
+            0.1    991.3    1004.2    1014.3    1014.3    1014.3    1014.3    1014.3    1014.3    1014.3
+            0.2   2007.9    2020.2    2057.1    2102.1    2102.1    2102.1    2102.1    2102.1    2102.1
+            0.3   2982.0    2993.8    3029.3    3088.2    3170.5    3796.2    4555.4    5314.7    6073.9
+            0.4   3918.7    3930.1    3964.2    4021.0    4100.3    4201.9    4277.7    4277.7    4277.7
+            0.5   4822.0    4833.0    4865.9    4920.7    4997.3    5095.4    5214.9    5355.4    5365.5
+            0.6   5695.1    5705.7    5737.6    5790.7    5864.8    5959.8    6075.5    6211.6    6367.8
+            0.7   6540.9    6551.3    6582.2    6633.7    6705.6    6797.8    6910.0    7042.1    7193.8
+            0.8   7361.9    7371.9    7402.0    7452.0    7521.9    7611.5    7720.6    7849.0    7996.5
+            0.9   8160.1    8169.8    8199.1    8247.8    8315.8    8403.0    8509.2    8634.2    8777.9
+            1.0   8937.3    8946.8    8975.3    9022.7    9089.0    9174.0    9277.5    9399.5    9539.6
+          </tableData>
+        </table>
+      </function>
+    </force>
+  </external_reactions>
+
+  <!-- No JSBSim engine or tank: FG 2024.1.7 cannot load brushless_dc_motor -->
+  <propulsion/>
+
+  <!--
+    Flight control: 2 elevons, no rudder.
+    Inputs: fcs/elevator-cmd-norm (positive = nose-down, JSBSim convention -
+    elevons deflect trailing edge DOWN), fcs/aileron-cmd-norm (positive =
+    roll right = left elevon TE down, right elevon TE up), fcs/throttle-cmd-norm.
+    Trim inputs: fcs/pitch-trim-cmd-norm and fcs/roll-trim-cmd-norm (same
+    normalisation, +/-1 = +/-25 deg; FlightGear's /controls/flight/
+    elevator-trim and aileron-trim map to these).  They are summed with the
+    stick commands before the elevon mixer, so the trim keys move the elevons.
+
+    Mixing:  left  = elevator + aileron
+             right = elevator - aileron
+    Elevon positions are TE-down positive (same sign convention as the AVL
+    control derivatives). Limits +/-25 deg, rate limit 300 deg/s
+    (5.236 rad/s), first-order servo lag 0.03 s.
+
+    Derived outputs for the aerodynamics:
+      fcs/elevon-sym-pos-rad  = (left + right)/2  (elevator-equivalent)
+      fcs/elevon-asym-pos-rad = (right - left)/2  (AVL aileron-equivalent:
+                                right TE down / left TE up is positive,
+                                because AVL assigns aileron gain -1 on the
+                                left surface and +1 on the right)
+  -->
+  <flight_control name="FW1 elevon mixer">
+    <channel name="Pilot input">
+      <!-- Trim commands. FlightGear maps /controls/flight/elevator-trim and
+           /controls/flight/aileron-trim to these properties; the self
+           referencing unity gains create them in JSBSim (there is no engine
+           or other component that would) and leave the FG-driven value
+           unchanged.  Same normalisation as the stick: +/-1 = +/-25 deg. -->
+      <pure_gain name="fcs/pitch-trim-cmd-norm">
+        <input> fcs/pitch-trim-cmd-norm </input>
+        <gain> 1.0 </gain>
+      </pure_gain>
+      <pure_gain name="fcs/roll-trim-cmd-norm">
+        <input> fcs/roll-trim-cmd-norm </input>
+        <gain> 1.0 </gain>
+      </pure_gain>
+
+      <!-- Stick + trim, clipped, before the elevon mixer. -->
+      <summer name="fcs/elevator-effective-cmd">
+        <input> fcs/elevator-cmd-norm </input>
+        <input> fcs/pitch-trim-cmd-norm </input>
+        <clipto>
+          <min> -1.0 </min>
+          <max>  1.0 </max>
+        </clipto>
+      </summer>
+
+      <summer name="fcs/aileron-effective-cmd">
+        <input> fcs/aileron-cmd-norm </input>
+        <input> fcs/roll-trim-cmd-norm </input>
+        <clipto>
+          <min> -1.0 </min>
+          <max>  1.0 </max>
+        </clipto>
+      </summer>
+    </channel>
+
+    <channel name="Elevon mixing">
+      <summer name="fcs/elevon-left-cmd">
+        <input> fcs/elevator-effective-cmd </input>
+        <input> fcs/aileron-effective-cmd </input>
+        <clipto>
+          <min> -1.0 </min>
+          <max>  1.0 </max>
+        </clipto>
+      </summer>
+
+      <summer name="fcs/elevon-right-cmd">
+        <input>  fcs/elevator-effective-cmd </input>
+        <input> -fcs/aileron-effective-cmd </input>
+        <clipto>
+          <min> -1.0 </min>
+          <max>  1.0 </max>
+        </clipto>
+      </summer>
+
+      <aerosurface_scale name="fcs/elevon-left-deg">
+        <input> fcs/elevon-left-cmd </input>
+        <range>
+          <min> -25.0 </min>
+          <max>  25.0 </max>
+        </range>
+        <gain> 0.0174532925199433 </gain>
+      </aerosurface_scale>
+
+      <aerosurface_scale name="fcs/elevon-right-deg">
+        <input> fcs/elevon-right-cmd </input>
+        <range>
+          <min> -25.0 </min>
+          <max>  25.0 </max>
+        </range>
+        <gain> 0.0174532925199433 </gain>
+      </aerosurface_scale>
+
+      <actuator name="fcs/elevon-left-actuator">
+        <input> fcs/elevon-left-deg </input>
+        <lag> 33.3333 </lag> <!-- JSBSim lag = 1/(time constant); 33.33 1/s = 0.03 s -->
+        <!-- 300 deg/s = 5.236 rad/s -->
+        <rate_limit> 5.236 </rate_limit>
+        <clipto>
+          <min> -0.4363323129985824 </min>
+          <max>  0.4363323129985824 </max>
+        </clipto>
+        <output> fcs/elevon-left-pos-rad </output>
+      </actuator>
+
+      <actuator name="fcs/elevon-right-actuator">
+        <input> fcs/elevon-right-deg </input>
+        <lag> 33.3333 </lag> <!-- JSBSim lag = 1/(time constant); 33.33 1/s = 0.03 s -->
+        <rate_limit> 5.236 </rate_limit>
+        <clipto>
+          <min> -0.4363323129985824 </min>
+          <max>  0.4363323129985824 </max>
+        </clipto>
+        <output> fcs/elevon-right-pos-rad </output>
+      </actuator>
+
+      <summer name="fcs/elevon-sum">
+        <input> fcs/elevon-left-pos-rad </input>
+        <input> fcs/elevon-right-pos-rad </input>
+      </summer>
+      <pure_gain name="fcs/elevon-sym-pos-rad">
+        <input> fcs/elevon-sum </input>
+        <gain> 0.5 </gain>
+      </pure_gain>
+
+      <summer name="fcs/elevon-diff">
+        <input> fcs/elevon-right-pos-rad </input>
+        <input> -fcs/elevon-left-pos-rad </input>
+      </summer>
+      <pure_gain name="fcs/elevon-asym-pos-rad">
+        <input> fcs/elevon-diff </input>
+        <gain> 0.5 </gain>
+      </pure_gain>
+    </channel>
+
+    <channel name="Throttle">
+      <!-- FlightGear 2024.1.7's older JSBSim only creates fcs/throttle-cmd-norm
+           when a JSBSim engine exists.  With the engine removed, this
+           self-referencing unity gain registers the property (read, then
+           written back unchanged) so run scripts can drive the
+           external-reaction thrust by setting the property directly, e.g.
+           prop:/fdm/jsbsim/fcs/throttle-cmd-norm = 0.55 (FlightGear prop:
+           option).
+           FG's own /controls/engines/engine[0]/throttle is NOT tied to this
+           property when the model has no JSBSim engine (FG drops it with
+           "Throttle 0 does not exist! 0 engines exist"). -->
+      <pure_gain name="fcs/throttle-cmd-norm">
+        <input> fcs/throttle-cmd-norm </input>
+        <gain> 1.0 </gain>
+      </pure_gain>
+
+      <aerosurface_scale name="fcs/throttle-pos-norm">
+        <input> fcs/throttle-cmd-norm </input>
+        <domain>
+          <min> -1.0 </min>
+          <max>  1.0 </max>
+        </domain>
+        <range>
+          <min> 0.0 </min>
+          <max> 1.0 </max>
+        </range>
+      </aerosurface_scale>
+    </channel>
+
+    <channel name="Propeller">
+      <!-- fcs/prop-rpm is set by the external_reactions rpm-probe force;
+           copy it to the standard engine rpm property for the FG animation
+           and the aircraft wrapper (there is no JSBSim engine). -->
+      <pure_gain name="engines/engine[0]/rpm">
+        <input> fcs/prop-rpm </input>
+        <gain> 1.0 </gain>
+      </pure_gain>
+    </channel>
+  </flight_control>
+
+  <!--
+    AERODYNAMICS
+    ============
+    All derivatives from analysis/results/avl_derivatives.json, "trim"
+    column (alpha = 5.463 deg, elevator = +3.469 deg TE down, V = 13 m/s),
+    except where labelled otherwise. AVL's lateral moment derivatives are
+    STABILITY-axis derivatives and are rotated to the JSBSim BODY axes inside
+    the ROLL and YAW functions (see those axes); LIFT, DRAG and SIDE are
+    wind-axis and map directly.
+
+    Control input conventions:
+      fcs/elevon-sym-pos-rad  = elevator-equivalent deflection, TE down +ve
+                                (AVL d01, per deg derivatives converted to /rad)
+      fcs/elevon-asym-pos-rad = aileron-equivalent deflection, right TE down
+                                / left TE up +ve (AVL d02)
+
+    CL(alpha) is the AVL linear curve for -8..10 deg. Stall is an ASSUMPTION:
+    XFOIL s5010 Re=200k gives clmax ~1.21 at 12.5 deg; a 3D planform factor
+    of 0.70 is applied -> CLmax ~0.85 at alpha ~13 deg, falling to ~0.60 by
+    20 deg, then flat-plate-like CL ~ 0.9 sin(2 alpha) to 90 deg.
+    CD(alpha) is AVL CDtot + 0.010 extra parasitic drag (Phase B), with a
+    post-stall rise starting at 10-13 deg (ASSUMPTION, not AVL).
+    AVL dCD/d(elevator) = 0.00065/deg is not modelled (it is ~0.002 at trim).
+  -->
+  <aerodynamics>
+
+    <!-- ===================== LIFT ===================== -->
+    <axis name="LIFT">
+
+      <function name="aero/coefficient/CLalpha">
+        <description>CL(alpha): AVL linear region + stall break (ASSUMPTION)</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <table>
+            <independentVar>aero/alpha-deg</independentVar>
+            <tableData>
+              -40.0   -0.880
+              -30.0   -0.780
+              -25.0   -0.680
+              -20.0   -0.600
+              -16.0   -0.680
+              -13.0   -0.780
+              -11.0   -0.850
+              -8.0    -0.810
+              -6.0    -0.660
+              -4.0    -0.500
+              -2.0    -0.345
+               0.0    -0.1905
+               2.0    -0.0352
+               4.0     0.1201
+               6.0     0.2751
+               8.0     0.4294
+              10.0     0.5830
+              11.0     0.6610
+              12.0     0.7700
+              13.0     0.8500
+              14.0     0.8000
+              15.0     0.7300
+              16.0     0.6800
+              18.0     0.6200
+              20.0     0.6000
+              25.0     0.7000
+              30.0     0.7800
+              40.0     0.8800
+              50.0     0.9000
+              60.0     0.7800
+              70.0     0.5800
+              80.0     0.3100
+              90.0     0.0000
+            </tableData>
+          </table>
+        </product>
+      </function>
+
+      <function name="aero/coefficient/CLq">
+        <description>Lift due to pitch rate, CLq = 4.6361 per qc/2V (AVL)</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>aero/ci2vel</property>
+          <property>velocities/q-aero-rad_sec</property>
+          <value> 4.636084 </value>
+        </product>
+      </function>
+
+      <function name="aero/coefficient/CLde">
+        <description>Lift due to symmetric elevon, CL_de = 0.027422/deg (AVL)</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>fcs/elevon-sym-pos-rad</property>
+          <value> 1.571165 </value>
+        </product>
+      </function>
+
+    </axis>
+
+    <!-- ===================== DRAG ===================== -->
+    <axis name="DRAG">
+
+      <function name="aero/coefficient/CDalpha">
+        <description>CD(alpha): AVL CDtot + 0.010 extra parasitic + post-stall rise</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <table>
+            <independentVar>aero/alpha-deg</independentVar>
+            <tableData>
+              -40.0     0.8000
+              -30.0     0.5500
+              -25.0     0.4200
+              -20.0     0.3000
+              -16.0     0.1900
+              -13.0     0.1150
+              -11.0     0.0750
+               -8.0     0.0400
+               -4.0     0.0270
+                0.0     0.0310
+                2.0     0.0240
+                4.0     0.0225
+                5.463   0.0258
+                6.0     0.0249
+                8.0     0.0302
+               10.0     0.0450
+               11.0     0.0550
+               12.0     0.0700
+               13.0     0.0900
+               14.0     0.1150
+               16.0     0.1700
+               18.0     0.2200
+               20.0     0.2800
+               25.0     0.4200
+               30.0     0.5400
+               40.0     0.7200
+               50.0     0.8500
+               60.0     0.9500
+               80.0     1.1000
+               90.0     1.2000
+            </tableData>
+          </table>
+        </product>
+      </function>
+
+    </axis>
+
+    <!-- ===================== SIDE FORCE ===================== -->
+    <axis name="SIDE">
+
+      <function name="aero/coefficient/CYb">
+        <description>Side force due to sideslip, CY_beta = -0.25796 /rad (AVL)</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>aero/beta-rad</property>
+          <value> -0.257958 </value>
+        </product>
+      </function>
+
+      <function name="aero/coefficient/CYp">
+        <description>Side force due to roll rate, CYp = 0.05183 (AVL stability rate p_s)</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>aero/bi2vel</property>
+          <value> 0.051829 </value>
+          <sum>
+            <product>
+              <property>velocities/p-aero-rad_sec</property>
+              <cos><property>aero/alpha-rad</property></cos>
+            </product>
+            <product>
+              <property>velocities/r-aero-rad_sec</property>
+              <sin><property>aero/alpha-rad</property></sin>
+            </product>
+          </sum>
+        </product>
+      </function>
+
+      <function name="aero/coefficient/CYr">
+        <description>Side force due to yaw rate, CYr = 0.09214 (AVL stability rate r_s)</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>aero/bi2vel</property>
+          <value> 0.092144 </value>
+          <sum>
+            <product>
+              <property>velocities/r-aero-rad_sec</property>
+              <cos><property>aero/alpha-rad</property></cos>
+            </product>
+            <product>
+              <property>velocities/p-aero-rad_sec</property>
+              <value> -1.0 </value>
+              <sin><property>aero/alpha-rad</property></sin>
+            </product>
+          </sum>
+        </product>
+      </function>
+
+    </axis>
+
+    <!-- ===================== PITCH ===================== -->
+    <axis name="PITCH">
+
+      <function name="aero/coefficient/Cm0">
+        <description>Cm at zero alpha about AERORP (AVL Xref 0.1907 m): 0.06177</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>metrics/cbarw-ft</property>
+          <value> 0.06177 </value>
+        </product>
+      </function>
+
+      <function name="aero/coefficient/Cmalpha">
+        <description>Pitch stiffness about AERORP, Cm_alpha = -0.225755 /rad (AVL)</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>metrics/cbarw-ft</property>
+          <property>aero/alpha-rad</property>
+          <value> -0.225755 </value>
+        </product>
+      </function>
+
+      <function name="aero/coefficient/Cmq">
+        <description>Pitch damping, Cmq = -1.89021 per qc/2V (AVL)</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>metrics/cbarw-ft</property>
+          <property>aero/ci2vel</property>
+          <property>velocities/q-aero-rad_sec</property>
+          <value> -1.89021 </value>
+        </product>
+      </function>
+
+      <function name="aero/coefficient/Cmde">
+        <description>Pitch control, Cm_de = -0.011741/deg (AVL)</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>metrics/cbarw-ft</property>
+          <property>fcs/elevon-sym-pos-rad</property>
+          <value> -0.672710 </value>
+        </product>
+      </function>
+
+    </axis>
+
+    <!-- ===================== ROLL ===================== -->
+    <axis name="ROLL">
+
+      <!--
+        AVL's trimmed-column lateral moment derivatives are STABILITY-axis
+        derivatives (Clb, Clp, Clr, Clda and Cnb, Cnp, Cnr, Cnda of the ST
+        table).  JSBSim applies the ROLL and YAW coefficients as moments about
+        the BODY axes, so the model is evaluated exactly as AVL defines it:
+          1. stability-axis rates  p_s =  p cos(a) + r sin(a)
+                                   r_s = -p sin(a) + r cos(a)
+             with a = aero/alpha-rad (the CURRENT angle of attack, not the
+             trim value);
+          2. Cl_s and Cn_s from the AVL stability derivatives and p_s, r_s;
+          3. rotate the moment vector to the body axes:
+               Cl_b = cos(a) Cl_s - sin(a) Cn_s
+               Cn_b = sin(a) Cl_s + cos(a) Cn_s
+        This is M_body = T M_stab with T = [[c,0,-s],[0,1,0],[s,0,c]], applied
+        to the moment vector every frame instead of pre-multiplying the
+        coefficients at the trim alpha.  At the 13 m/s trim the two forms are
+        identical.
+      -->
+      <function name="aero/coefficient/Cl">
+        <description>Body roll moment = cos(a)*Cl_stab - sin(a)*Cn_stab</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>metrics/bw-ft</property>
+          <sum>
+            <!-- cos(a) * Cl_stab -->
+            <product>
+              <cos><property>aero/alpha-rad</property></cos>
+              <sum>
+                <product>
+                  <property>aero/beta-rad</property>
+                  <value> -0.075478 </value>
+                </product>
+                <product>
+                  <property>aero/bi2vel</property>
+                  <value> -0.470327 </value>
+                  <sum>
+                    <product>
+                      <property>velocities/p-aero-rad_sec</property>
+                      <cos><property>aero/alpha-rad</property></cos>
+                    </product>
+                    <product>
+                      <property>velocities/r-aero-rad_sec</property>
+                      <sin><property>aero/alpha-rad</property></sin>
+                    </product>
+                  </sum>
+                </product>
+                <product>
+                  <property>aero/bi2vel</property>
+                  <value> 0.075475 </value>
+                  <sum>
+                    <product>
+                      <property>velocities/r-aero-rad_sec</property>
+                      <cos><property>aero/alpha-rad</property></cos>
+                    </product>
+                    <product>
+                      <property>velocities/p-aero-rad_sec</property>
+                      <value> -1.0 </value>
+                      <sin><property>aero/alpha-rad</property></sin>
+                    </product>
+                  </sum>
+                </product>
+                <product>
+                  <property>fcs/elevon-asym-pos-rad</property>
+                  <value> -0.390012 </value>
+                </product>
+              </sum>
+            </product>
+            <!-- -sin(a) * Cn_stab -->
+            <product>
+              <sin><property>aero/alpha-rad</property></sin>
+              <value> -1.0 </value>
+              <sum>
+                <product>
+                  <property>aero/beta-rad</property>
+                  <value> 0.041190 </value>
+                </product>
+                <product>
+                  <property>aero/bi2vel</property>
+                  <value> -0.024711 </value>
+                  <sum>
+                    <product>
+                      <property>velocities/p-aero-rad_sec</property>
+                      <cos><property>aero/alpha-rad</property></cos>
+                    </product>
+                    <product>
+                      <property>velocities/r-aero-rad_sec</property>
+                      <sin><property>aero/alpha-rad</property></sin>
+                    </product>
+                  </sum>
+                </product>
+                <product>
+                  <property>aero/bi2vel</property>
+                  <value> -0.019020 </value>
+                  <sum>
+                    <product>
+                      <property>velocities/r-aero-rad_sec</property>
+                      <cos><property>aero/alpha-rad</property></cos>
+                    </product>
+                    <product>
+                      <property>velocities/p-aero-rad_sec</property>
+                      <value> -1.0 </value>
+                      <sin><property>aero/alpha-rad</property></sin>
+                    </product>
+                  </sum>
+                </product>
+                <product>
+                  <property>fcs/elevon-asym-pos-rad</property>
+                  <value> -0.026070 </value>
+                </product>
+              </sum>
+            </product>
+          </sum>
+        </product>
+      </function>
+
+    </axis>
+
+    <!-- ===================== YAW ===================== -->
+    <axis name="YAW">
+
+      <!--
+        Same treatment as the ROLL axis (see above): AVL stability-axis
+        derivatives with stability-axis rates, rotated back to body axes:
+            Cn_b = sin(a) Cl_s + cos(a) Cn_s
+      -->
+      <function name="aero/coefficient/Cn">
+        <description>Body yaw moment = sin(a)*Cl_stab + cos(a)*Cn_stab</description>
+        <product>
+          <property>aero/qbar-area</property>
+          <property>metrics/bw-ft</property>
+          <sum>
+            <!-- sin(a) * Cl_stab -->
+            <product>
+              <sin><property>aero/alpha-rad</property></sin>
+              <sum>
+                <product>
+                  <property>aero/beta-rad</property>
+                  <value> -0.075478 </value>
+                </product>
+                <product>
+                  <property>aero/bi2vel</property>
+                  <value> -0.470327 </value>
+                  <sum>
+                    <product>
+                      <property>velocities/p-aero-rad_sec</property>
+                      <cos><property>aero/alpha-rad</property></cos>
+                    </product>
+                    <product>
+                      <property>velocities/r-aero-rad_sec</property>
+                      <sin><property>aero/alpha-rad</property></sin>
+                    </product>
+                  </sum>
+                </product>
+                <product>
+                  <property>aero/bi2vel</property>
+                  <value> 0.075475 </value>
+                  <sum>
+                    <product>
+                      <property>velocities/r-aero-rad_sec</property>
+                      <cos><property>aero/alpha-rad</property></cos>
+                    </product>
+                    <product>
+                      <property>velocities/p-aero-rad_sec</property>
+                      <value> -1.0 </value>
+                      <sin><property>aero/alpha-rad</property></sin>
+                    </product>
+                  </sum>
+                </product>
+                <product>
+                  <property>fcs/elevon-asym-pos-rad</property>
+                  <value> -0.390012 </value>
+                </product>
+              </sum>
+            </product>
+            <!-- cos(a) * Cn_stab -->
+            <product>
+              <cos><property>aero/alpha-rad</property></cos>
+              <sum>
+                <product>
+                  <property>aero/beta-rad</property>
+                  <value> 0.041190 </value>
+                </product>
+                <product>
+                  <property>aero/bi2vel</property>
+                  <value> -0.024711 </value>
+                  <sum>
+                    <product>
+                      <property>velocities/p-aero-rad_sec</property>
+                      <cos><property>aero/alpha-rad</property></cos>
+                    </product>
+                    <product>
+                      <property>velocities/r-aero-rad_sec</property>
+                      <sin><property>aero/alpha-rad</property></sin>
+                    </product>
+                  </sum>
+                </product>
+                <product>
+                  <property>aero/bi2vel</property>
+                  <value> -0.019020 </value>
+                  <sum>
+                    <product>
+                      <property>velocities/r-aero-rad_sec</property>
+                      <cos><property>aero/alpha-rad</property></cos>
+                    </product>
+                    <product>
+                      <property>velocities/p-aero-rad_sec</property>
+                      <value> -1.0 </value>
+                      <sin><property>aero/alpha-rad</property></sin>
+                    </product>
+                  </sum>
+                </product>
+                <product>
+                  <property>fcs/elevon-asym-pos-rad</property>
+                  <value> -0.026070 </value>
+                </product>
+              </sum>
+            </product>
+          </sum>
+        </product>
+      </function>
+
+    </axis>
+
+  </aerodynamics>
+
+</fdm_config>

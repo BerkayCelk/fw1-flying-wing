@@ -1,0 +1,76 @@
+FW-1 final flying wing (P3: b=1400.0 mm, sweep 26 deg, washout 8 deg)
+0.0
+0 0 0.0
+0.259980 0.192578 1.400000
+0.190700 0.000000 0.000000
+
+# ---------------------------------------------------------------
+# Wing, right half, mirrored about y = 0 by YDUPLICATE
+# ---------------------------------------------------------------
+SURFACE
+Wing
+10 1 40 1
+YDUPLICATE
+0.0
+
+# y = 0.0000 m  (root (symmetry plane));  c = 0.2476 m, Ainc = -0.000 deg
+SECTION
+0.000000 0.000000 0.000000 0.247600 -0.0000
+AFILE
+analysis/airfoils/s5010.dat
+CDCL
+-0.43620 0.032550 0.12860 0.009780 0.89090 0.014150
+
+# y = 0.1750 m  (elevon inboard end);  c = 0.2166 m, Ainc = -2.000 deg
+SECTION
+0.085353 0.175000 0.000000 0.216650 -2.0000
+AFILE
+analysis/airfoils/s5010.dat
+CDCL
+-0.43620 0.032550 0.12860 0.009780 0.89090 0.014150
+CONTROL
+elevator 1.0 0.7500 0.0 0.0 0.0 1.0
+CONTROL
+aileron  1.0 0.7500 0.0 0.0 0.0 -1.0
+
+# y = 0.6650 m  (elevon outboard end);  c = 0.1300 m, Ainc = -7.600 deg
+SECTION
+0.324342 0.665000 0.000000 0.129990 -7.6000
+AFILE
+analysis/airfoils/s5010.dat
+CDCL
+-0.43620 0.032550 0.12860 0.009780 0.89090 0.014150
+CONTROL
+elevator 1.0 0.7500 0.0 0.0 0.0 1.0
+CONTROL
+aileron  1.0 0.7500 0.0 0.0 0.0 -1.0
+
+# y = 0.7000 m  (wing tip);  c = 0.1238 m, Ainc = -8.000 deg
+SECTION
+0.341413 0.700000 0.000000 0.123800 -8.0000
+AFILE
+analysis/airfoils/s5010.dat
+CDCL
+-0.43620 0.032550 0.12860 0.009780 0.89090 0.014150
+
+# ---------------------------------------------------------------
+# Twin fins at the wing tips
+# ---------------------------------------------------------------
+SURFACE
+Fin
+8 1 12 1
+YDUPLICATE
+0.0
+
+# tip (z = 0.1650 m), chord 0.060 m, NACA naca0008
+SECTION
+0.436676 0.700000 0.165000 0.060000 0.0000
+NACA
+0008
+
+# root (z = 0, at the wing-tip LE), chord 0.110 m
+SECTION
+0.341413 0.700000 0.000000 0.110000 0.0000
+NACA
+0008
+

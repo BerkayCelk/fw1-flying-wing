@@ -1,0 +1,188 @@
+# FW-1 flying wing — single source of truth. Owner: orchestrator.
+# Status: PHASE A baseline (pre-trade-study). Values marked TBD are set by Phase A/B studies.
+# Units are in the key names.
+
+meta:
+  name: FW-1
+  revision: A0
+  axes: "x aft, y right, z up; origin = root LE at symmetry plane"
+
+env:
+  rho_kgm3: 1.225
+  mu_Pas: 1.81e-5
+  g_ms2: 9.81
+
+requirements:            # see docs/PHASE_A_REQUIREMENTS.md for rationale
+  mission: "recreational / training; light FPV observation (micro camera)"
+  launch: hand
+  landing: belly (no gear)
+  mtow_design_kg: 1.00          # design point incl. growth margin
+  v_stall_max_ms: 11.0          # D17: relaxed from 9.5 (unreachable at S=0.26, MTOW 1.0); ~10.2 at 0.85 kg
+  v_cruise_ms: 13.0            # D09: lowered from 14 (CL_cruise 0.25 was far below best L/D)
+  endurance_min_min: 20         # at cruise, 80% usable battery
+  static_margin_pct_mac: [5.0, 8.0]     # D17: design 6 %, battery tray covers 5-8 %
+  t_over_w_static_min: 0.60     # hand launch
+  load_factor_limit: 4.0
+  safety_factor: 1.5
+  elevon_deflection_deg: {pitch_up: 20, pitch_down: 15, max_combined: 25}
+
+constraints:
+  printer: "Bambu Lab P1S"
+  build_volume_mm: [256, 256, 256]
+  usable_part_envelope_mm: [240, 240, 240]   # 8 mm margin per side
+  c_root_max_mm: 300            # vertical print, diagonal footprint; prefer <= 250
+  span_range_mm: [1100, 1400]
+  min_wall_mm: 0.45             # single-wall LW-PLA, 0.4 nozzle
+  min_structural_wall_mm: 1.2
+  min_thickness_at_hinge_mm: 7.0
+
+materials:               # densities as printed solid material
+  lw_pla_foamed_gcm3: 0.60      # LW-PLA at ~ 230-240 C (active foaming), verify by test print
+  pla_gcm3: 1.24
+  petg_gcm3: 1.27
+  cf_tube_gcm3: 1.55
+
+components:              # datasheet values; ranges where sources disagree
+  motor:      {model: "SunnySky X2212 V3 980KV (short shaft)", mass_g: 57, dia_mm: 27.5, len_mm: 32.5, shaft_mm: 3.175,
+               src: "readymaderc.com / 3dxr.co.uk listings", note: "no official thrust table for 980KV"}
+  esc:        {model: "Hobbywing Skywalker 30A V2 (30205351)", mass_g: 33, dims_mm: [60, 25, 8], bec: "5V 3A linear",
+               src: "robitronic / altitudehobbies listings"}
+  servo:      {model: "EMAX ES08MA II", qty: 2, mass_g: 12, body_mm: [23.0, 11.5, 24.0], torque_kgcm_6v: 2.0,
+               src: "servodatabase.com / readymaderc.com", note: "tab span not in datasheet -> measure before CAD lock"}
+  fc:         {model: "Matek F405-WTE (integrated ELRS RX)", mass_g: 22, dims_mm: [44, 29, 12.7], mount_mm: 25, mount_hole_mm: 2.0,
+               src: "progressiverc / unmannedtechshop listings"}
+  gps:        {model: "Matek M10Q-5883", mass_g: 8, dims_mm: [20, 20, 12.4], src: "readymaderc.com / amazon"}
+  fpv_camera: {model: "Caddx Ratel 2 (micro)", mass_g: 5.9, dims_mm: [19, 19, 20], src: "progressiverc / myfpvstore"}
+  battery:    {model: "Gens ace 3S 2200mAh 25C (G-Tech)", mass_g: 172, mass_range_g: [166, 190],
+               dims_mm: [108, 34, 22], dims_max_mm: [108, 35, 26], energy_Wh: 24.4,
+               src: "readymaderc.com (measured 105.7x33.4x23.3, 173.5 g) / genstattu"}
+  allowances:             # NOT component dimensions; budget items, flagged as allowances
+    vtx_and_antenna_g: 10
+    prop_and_adapter_g: 20
+    wiring_connectors_g: 30
+    linkage_horns_g: 10
+    adhesive_hardware_g: 20
+
+geometry:                # PROVISIONAL (P3-like) until Phase B it2 picks the final point — CAD reads these
+  provisional: false          # D17: final point from Phase B it2 (P3/26/8, SM 5-6 %)
+  span_mm: 1400
+  c_root_mm: 247.6
+  c_tip_mm: 123.8
+  sweep_le_deg: 26
+  dihedral_deg: 0
+  washout_deg: 8
+  airfoil_root: s5010        # D08: XFOIL study analysis/results/airfoil_summary.md
+  airfoil_tip: s5010
+  elevon_y_start_frac: 0.25
+  elevon_y_end_frac: 0.95
+  elevon_chord_frac: 0.25
+  fin: {airfoil: naca0008, root_chord_mm: 110, tip_chord_mm: 60, height_mm: 165, sweep_le_deg: 30, cant_deg: 0}   # D20: VLM Cn_beta ~ +0.00075/deg (target 0.0007)
+
+phaseB:                  # candidate planforms from Phase A (analysis/results/phaseA_sizing_feasible.md)
+  mass_nominal_kg: 0.85         # 0.79 kg Phase A estimate + 40 g nose pod + margin
+  mass_mtow_kg: 1.00
+  candidates:
+    P1: {span_m: 1.20, S_m2: 0.26, taper: 0.55}
+    P2: {span_m: 1.30, S_m2: 0.26, taper: 0.60}
+    P3: {span_m: 1.40, S_m2: 0.26, taper: 0.50}
+  sweep_le_deg_grid: [18, 22, 26, 30]
+  washout_deg_grid: [0, 2, 3, 4, 5]     # linear twist root -> tip, tip nose-down
+  elevon: {y_start_frac: 0.25, y_end_frac: 0.95, chord_frac: 0.25}   # of semi-span / local chord
+  static_margin_target_pct: 8.0
+  layout_x_mm:           # component CG x positions for the CG budget (x aft of root LE)
+    camera: -80
+    nose_pod_shell: -20
+    fc_gps: "0.35*c_root"
+    wiring: "0.50*c_root"
+    esc: "c_root-60"
+    motor: "c_root+25"
+    prop_adapter: "c_root+45"
+    servos: "at y=0.35*semispan, x = x_LE(y) + 0.60*c(y)"
+  nose_pod_mass_g: 40
+
+cad:                     # Phase C parameters (docs/CAD_SPEC.md)
+  envelope_mm: [240, 240, 240]
+  te_thickness_mm: 0.6
+  center_half_width_mm: 60
+  split_stations_mm: [60.000, 273.333, 486.667, 700.000]   # set by CAD agent from envelope fit, right half, |y| values
+  spar_od_mm: 8.0
+  spar_id_mm: 6.0
+  spar_chord_frac: 0.28
+  fit_clearance_mm: 0.3
+  joiner_section_mm: [22, 18]   # width (x) x height (z)
+  joiner_socket_mm: 55
+  joiner_z_bottom_mm: -4.65     # added by CAD step1: z of the joiner section bottom above the chord line (height from joiner_section_mm); chosen so the pocket keeps >=1.2 mm skin in the centre section
+  spar_tip_offset_mm: 40.0      # added by CAD step1: spar tube ends at semispan - this (spec §3)
+  spar_tunnel_end_extra_mm: 2.0 # added by CAD step1: blind tunnel end 2 mm beyond the tube end at the tip
+  airfoil_te_blend_frac: 0.15   # added by CAD step1: spec §2 "thicken the last 15 % chord"
+  airfoil_points: 120           # added by CAD step1: spec §2 "~120 cosine-spaced points"
+  joint_rib_thickness_mm: 1.6   # added by CAD step1 (spec §3)
+  root_pin_d_mm: 4.0            # added by CAD step1 (spec §3)
+  root_pin_hole_d_mm: 4.3       # added by CAD step1 (spec §3)
+  root_pin_chord_frac: 0.62     # added by CAD step1 (spec §3)
+  root_pin_depth_mm: 20.0       # added by CAD step1 (spec §3, into each side)
+  joint_pin_d_mm: 3.0           # added by CAD step1 (spec §3)
+  joint_pin_hole_d_mm: 3.3      # added by CAD step1 (spec §3)
+  joint_pin_chord_fracs: [0.12, 0.62]  # added by CAD step1 (spec §3)
+  joint_pin_depth_mm: 10.0      # added by CAD step1 (spec §3, into each side)
+  bolt_chord_frac: 0.45         # added by CAD step1 (spec §3)
+  bolt_hole_d_mm: 3.4           # added by CAD step1 (spec §3)
+  insert_hole_d_mm: 4.0         # added by CAD step1 (spec §3, heat-set insert)
+  insert_hole_depth_mm: 6.0     # added by CAD step1 (spec §3)
+  bolt_boss_d_mm: 9.0           # added by CAD step1 (spec §3)
+  bolt_boss_depth_mm: 8.0       # added by CAD step1: boss material behind the root face (insert hole is 6 deep)
+  hinge_gap_mm: 1.0
+  elevon_bevel_deg: 30
+  elevon_rod_mm: 2.0               # D21: O2.0 CF rod (was 3.0)
+  servo_station_frac: 0.35
+  elevon_rod_chord_frac: 0.775     # D21 convention: x/c of the LOCAL WING CHORD from the LE (not elevon chord); D21 said 0.76 but that station lies inside the 30 deg bevel wedge (max wall -0.60 mm); 0.775 is the nearest feasible station
+  elevon_rod_z_offset_mm: [0.8, 0.2]  # added by CAD step2b (D21): rod line offset above the local mid-thickness at the inboard/outboard ends, keeps the tunnel out of the bevel
+  elevon_rod_hole_d_mm: 2.3        # D21: tunnel for the O2.0 carbon rod
+  horn_chord_frac: 0.40            # added by CAD step2b: horn boss centre at 40 % of the elevon chord aft of the hinge (decoupled from the rod)
+  elevon_end_gap_mm: 1.5           # added by CAD step2a (spec §4, inboard/outboard ends)
+  servo_chord_frac: 0.50           # added by CAD step2a: servo body centre on the local chord
+  servo_pocket_clearance_mm: 0.5   # added by CAD step2a (spec §4, per side)
+  servo_tab_recess_mm: 6.0         # added by CAD step2a (ASSUMPTION: mounting-tab length each end)
+  servo_tab_recess_depth_mm: 1.5   # added by CAD step2a (ASSUMPTION: tab thickness)
+  servo_shaft_frac_from_end: 0.25  # added by CAD step2a (ASSUMPTION: measure the real servo before printing)
+  servo_shaft_forward_min_mm: 15.0 # added by CAD step2a
+  servo_skin_min_mm: 1.0           # added by CAD step2a: material above the pocket
+  lead_channel_d_mm: 6.0           # added by CAD step2a: servo lead channel to the wing root face
+  horn_boss_mm: [10.0, 6.0, 8.0]   # added by CAD step2a: chord x span x height below the lower surface
+  horn_hole_d_mm: 2.0              # added by CAD step2a
+  horn_hole_below_hinge_mm: 8.0    # added by CAD step2a
+  fin_root_rib_mm: 1.6             # added by CAD step2b (spec section 5: root rib face)
+  fin_root_skirt_mm: 30.0          # added by CAD step2b: root prism depth below the root plane, before the conformal cut (tip surface drops 16.2 mm below the root plane at the tip LE)
+  fin_pin_y_inset_mm: 1.8          # added by CAD step2b: pin plane inboard of the wing tip plane (the fin root is only 8.8 mm thick)
+  fin_pin_chord_fracs: [0.25, 0.35]   # added by CAD step2b: of the fin root chord
+  fin_pin_d_mm: 2.0                # D26: O2.0 CF pins (was 3.0)
+  fin_pin_hole_d_mm: 2.3           # D26: O2.3 holes (was 3.3; wall ~1.35 mm)
+  fin_pin_depth_mm: 10.0           # added by CAD step2b: into the fin and into WING_R_S3
+  fin_pin_skin_min_mm: 1.2         # added by CAD step2b: wing skin left under the 10 mm hole
+  lead_channel_center_end_mm: [150.0, 25.0]   # added by CAD step2b: blind end inside CENTER_R (x, y)
+  lead_channel_skin_min_mm: 1.2    # added by CAD step2b
+  pod_x_front: -70             # D18: battery mid-root (x_batt ~119 mm @SM6) -> ventral pod
+  pod_x_rear: 250             # D27 (was 215, D22)
+  pod_depth_below_wing_mm: 20
+  battery_x_center_mm: 159     # D27: tray 139..179, nominal 159 (was 119)
+  x_cg_target_mm: 190.7        # SM 6 %, x_np(VLM) 202.3, MAC 192.6
+  pod_width_mm: 58            # D22: battery 35+4 beside ESC on edge 8+2, + walls
+  motor_bolt_pattern_mm: {slots_from_dia: 16, slots_to_dia: 19, screw: M3}   # D14: no official V3 drawing found
+  prop_dia_mm: 228.6
+  prop_clearance_min_mm: 15
+  print_settings:               # for mass estimate: m = A*t_wall_eff*rho + V*infill*rho
+    lw_pla: {t_wall_eff_mm: 0.55, infill: 0.04, rho_gcm3: 0.60}
+    petg_solid: {t_wall_eff_mm: 0.0, infill: 1.0, rho_gcm3: 1.27}
+    pla: {t_wall_eff_mm: 0.9, infill: 0.15, rho_gcm3: 1.24}
+  materials: {CENTER: lw_pla, WING: lw_pla, ELEVON: lw_pla, FIN: lw_pla, POD: lw_pla, HATCH_F: lw_pla, HATCH_R: lw_pla, SPAR_JOINER: petg_solid, MOTOR_MOUNT: petg_solid, MOTOR_PLATE: petg_solid}
+  # D22 layout (orchestrator):
+  x_prop_mm: 305.0              # >= TE(114.3)=283.1 + 15
+  prop_hub_offset_mm: 12.0      # ASSUMPTION: prop plane beyond motor front face
+  firewall_x_mm: [252.5, 256.5] # D23: motor plate 256.5..260.5 (removable), motor body 260.5..293
+  motor_plate_x_mm: [256.5, 260.5]   # D23: removable MOTOR_PLATE, bolted to the firewall inserts
+  motor_plate_bolt_r_mm: 18.0   # D23: 4 x O3.4 plate screws / O4 heat-set inserts, 0/90/180/270 deg
+  firewall_dia_mm: 48.0         # D23: 4.0 mm rim wall outside the r=18 heat-set inserts
+  motor_plate_dia_mm: 48.0      # D23: matches the firewall
+  fc_x_range_mm: [-42, 2]       # FC in pod front, under centre-section LE region
+  gps_x_range_mm: [12, 32]      # GPS inside centre section front (thick region), under hatch skin
+  esc_layout: "beside battery, on its 8 mm edge, x 130..190, y = +25 side"

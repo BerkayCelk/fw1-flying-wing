@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<!--
+  RadioMaster Pocket / EdgeTX joystick mapping for the FW-1 (example override).
+
+  EdgeTX in "USB Joystick (HID)" mode reports itself to SDL/FlightGear with a
+  name like one of the <name> entries below.  FlightGear matches a file in
+  Input/Joysticks by that device name; this file is a starting point and is
+  NOT installed automatically.  See sim/README.md ("Joystick") for how to
+  install/override it, and use File > Joystick Configuration in FlightGear
+  (2024.1) to check the axis numbers, invert an axis or calibrate the sticks
+  if your EdgeTX model uses a different channel order.
+
+  Assumed EdgeTX model: no mixes, channel order AETR, axes 0..3 =
+  aileron, elevator, throttle, rudder.
+-->
+<PropertyList>
+
+  <name>EdgeTX RadioMaster Pocket Joystick</name>
+  <name>RadioMaster Pocket Joystick</name>
+  <name>EdgeTX RadioMaster Pocket</name>
+  <name>RadioMaster Pocket</name>
+  <name>EdgeTX Joystick</name>
+
+  <axis n="0">
+    <desc>Aileron (roll)</desc>
+    <binding>
+      <command>property-scale</command>
+      <property>/controls/flight/aileron</property>
+      <squared type="bool">true</squared>
+    </binding>
+  </axis>
+
+  <axis n="1">
+    <desc>Elevator (pitch)</desc>
+    <binding>
+      <command>property-scale</command>
+      <property>/controls/flight/elevator</property>
+      <factor type="double">-1.0</factor>
+      <squared type="bool">true</squared>
+    </binding>
+  </axis>
+
+  <axis n="2">
+    <desc>Throttle</desc>
+    <binding>
+      <command>nasal</command>
+      <script>controls.throttleAxis()</script>
+    </binding>
+  </axis>
+
+  <axis n="3">
+    <desc>Rudder (unused on FW-1, kept for completeness)</desc>
+    <binding>
+      <command>property-scale</command>
+      <property>/controls/flight/rudder</property>
+      <squared type="bool">true</squared>
+    </binding>
+  </axis>
+
+</PropertyList>

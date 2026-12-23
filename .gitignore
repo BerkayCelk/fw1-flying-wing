@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.FCBak
+
+# solver scratch output
+analysis/results/xfoil_tmp/
+/:00.bl
+/JSBout*.csv
+
+# third-party GPL solvers: build/download them yourself (tools/README.md)
+tools/avl/
+tools/avl_src/
+tools/xfoil
+
+# intermediate CAD test documents (cad/test_*.py regenerates them)
+cad/*_test.FCStd
+
+# superseded engine files, not referenced by sim/FW1/FW1.xml
+sim/Engines/
+
+# internal working notes
+docs/AGENT_BRIEF.md
+
+# intermediate video files
+docs/video/build/

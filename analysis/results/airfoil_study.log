@@ -1,0 +1,108 @@
+[xfoil] mh45  Re=70000
+  converged 45/45, cl_max=1.1199, nonconv=[]
+[xfoil] mh45  Re=120000
+  converged 44/45, cl_max=1.1766, nonconv=[15.0]
+[xfoil] mh45  Re=200000
+  converged 45/45, cl_max=1.1775, nonconv=[]
+[xfoil] mh45  Re=300000
+  converged 45/45, cl_max=1.2031, nonconv=[]
+[xfoil] mh60  Re=70000
+  converged 43/45, cl_max=1.1528, nonconv=[13.0, 13.5]
+[xfoil] mh60  Re=120000
+  ! XFOIL timeout after 300 s
+  converged 0/45, cl_max=None, nonconv=[-6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] mh60  Re=200000
+  converged 45/45, cl_max=1.147, nonconv=[]
+[xfoil] mh60  Re=300000
+  converged 44/45, cl_max=1.1851, nonconv=[16.0]
+[xfoil] mh61  Re=70000
+  ! XFOIL timeout after 300 s
+  converged 0/45, cl_max=None, nonconv=[-6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] mh61  Re=120000
+  converged 45/45, cl_max=0.9981, nonconv=[]
+[xfoil] mh61  Re=200000
+  converged 44/45, cl_max=1.0052, nonconv=[14.5]
+[xfoil] mh61  Re=300000
+  converged 40/45, cl_max=1.0081, nonconv=[-6.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] mh62  Re=70000
+  converged 44/45, cl_max=1.0826, nonconv=[13.5]
+[xfoil] mh62  Re=120000
+  converged 45/45, cl_max=1.0943, nonconv=[]
+[xfoil] mh62  Re=200000
+  converged 40/45, cl_max=1.0984, nonconv=[14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] mh62  Re=300000
+  converged 45/45, cl_max=1.12, nonconv=[]
+[xfoil] mh64  Re=70000
+  converged 37/45, cl_max=1.0097, nonconv=[12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] mh64  Re=120000
+  converged 43/45, cl_max=1.0298, nonconv=[-6.0, 12.5]
+[xfoil] mh64  Re=200000
+  converged 39/45, cl_max=1.052, nonconv=[-6.0, 3.0, 14.0, 15.0, 15.5, 16.0]
+[xfoil] mh64  Re=300000
+  converged 39/45, cl_max=1.0608, nonconv=[-5.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] s5010  Re=70000
+  converged 43/45, cl_max=1.1916, nonconv=[-5.5, 13.5]
+[xfoil] s5010  Re=120000
+  converged 43/45, cl_max=1.2156, nonconv=[-6.0, -5.5]
+[xfoil] s5010  Re=200000
+  converged 42/45, cl_max=1.2124, nonconv=[-6.0, -5.0, 8.0]
+[xfoil] s5010  Re=300000
+  converged 43/45, cl_max=1.2553, nonconv=[-5.5, -5.0]
+[xfoil] s5020  Re=70000
+  converged 38/45, cl_max=1.2038, nonconv=[-6.0, -5.0, -4.0, -3.5, 14.0, 14.5, 15.0]
+[xfoil] s5020  Re=120000
+  converged 39/45, cl_max=1.1935, nonconv=[-6.0, -5.5, -5.0, -4.5, -4.0, -3.5]
+[xfoil] s5020  Re=200000
+  converged 37/45, cl_max=1.2096, nonconv=[-6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, 0.0]
+[xfoil] s5020  Re=300000
+  converged 43/45, cl_max=1.2299, nonconv=[-6.0, -5.5]
+[xfoil] eh1590  Re=70000
+  converged 44/45, cl_max=0.9764, nonconv=[13.0]
+[xfoil] eh1590  Re=120000
+  converged 37/45, cl_max=0.999, nonconv=[-6.0, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] eh1590  Re=200000
+  converged 44/45, cl_max=1.0066, nonconv=[-6.0]
+[xfoil] eh1590  Re=300000
+  converged 33/45, cl_max=1.0136, nonconv=[-6.0, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] e184  Re=70000
+  converged 44/45, cl_max=0.8579, nonconv=[-6.0]
+[xfoil] e184  Re=120000
+  ! XFOIL timeout after 300 s
+  converged 0/45, cl_max=None, nonconv=[-6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] e184  Re=200000
+  converged 29/45, cl_max=0.875, nonconv=[-6.0, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] e184  Re=300000
+  ! XFOIL timeout after 300 s
+  converged 0/45, cl_max=None, nonconv=[-6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] e186  Re=70000
+  converged 43/45, cl_max=0.9605, nonconv=[13.0, 13.5]
+[xfoil] e186  Re=120000
+  converged 45/45, cl_max=0.9715, nonconv=[]
+[xfoil] e186  Re=200000
+  ! XFOIL timeout after 300 s
+  converged 0/45, cl_max=None, nonconv=[-6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] e186  Re=300000
+  converged 42/45, cl_max=1.0048, nonconv=[15.0, 15.5, 16.0]
+[xfoil] phoenix  Re=70000
+  converged 42/45, cl_max=1.1499, nonconv=[-2.5, 14.0, 14.5]
+[xfoil] phoenix  Re=120000
+  converged 35/45, cl_max=1.1577, nonconv=[-6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, 10.5]
+[xfoil] phoenix  Re=200000
+  converged 35/45, cl_max=1.1607, nonconv=[-6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.0]
+[xfoil] phoenix  Re=300000
+  ! XFOIL timeout after 300 s
+  converged 0/45, cl_max=None, nonconv=[-6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0]
+[xfoil] clarky  Re=70000
+  converged 41/45, cl_max=1.4023, nonconv=[4.0, 15.0, 15.5, 16.0]
+[xfoil] clarky  Re=120000
+  converged 44/45, cl_max=1.3696, nonconv=[-6.0]
+[xfoil] clarky  Re=200000
+  converged 45/45, cl_max=1.3968, nonconv=[]
+[xfoil] clarky  Re=300000
+  converged 44/45, cl_max=1.4057, nonconv=[5.5]
+
+Wrote analysis/results/airfoil_study.json
+Wrote analysis/results/airfoil_summary.md
+Wrote analysis/results/airfoil_polars.png
+Polar CSVs in analysis/results/airfoil_polars
+Flagged (airfoil, Re) cross-check pairs: 0

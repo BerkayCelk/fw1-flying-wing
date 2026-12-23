@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!--
+  FW-1 visual model wrapper.
+
+  FW1.ac was exported from cad/FW1.FCStd by sim/tools/export_visual.py.
+  FlightGear model axes are x aft, y right, z up, metres (FG_Docs/model-howto.html:
+  "the x-axis runs lengthwise, towards the back; the y-axis runs sideways,
+  towards the right; the z-axis runs upwards").  The CAD body axes are the same,
+  so the export is only mm -> m, origin = wing root leading edge at the symmetry
+  plane.  The shift from that origin to the JSBSim body origin (the CG) is done
+  below with <offsets>; values are copied from the CG block of sim/FW1/FW1.xml
+  (CG = 0.195680, 0.001105, 0.001603 m in CAD coordinates at the time of export).
+-->
+<PropertyList>
+
+  <path>FW1.ac</path>
+
+  <offsets>
+    <x-m>-0.195680</x-m>
+    <y-m>-0.001105</y-m>
+    <z-m>-0.001603</z-m>
+  </offsets>
+
+  <!--
+    Elevons.  The hinge line is the upper-surface line at x/c = 0.75 of the
+    local wing chord between y = +/-0.175 m and +/-0.665 m (the CAD elevon
+    cut, params geometry elevon_y_*_frac and elevon_chord_frac).  Both axes
+    point towards +y so the same positive factor gives TE-down on both sides.
+    The FDM reports fcs/elevon-*-pos-rad in radians, TE-down positive
+    (sim/FW1/FW1.xml); factor converts radians -> degrees for <rotate>.
+    If a surface moves the wrong way, negate its <factor>.
+  -->
+  <animation>
+    <type>rotate</type>
+    <object-name>ELEVON_L</object-name>
+    <property>fdm/jsbsim/fcs/elevon-left-pos-rad</property>
+    <factor>57.29577951308232</factor>
+    <axis>
+      <x1-m>0.420892</x1-m>
+      <y1-m>-0.665000</y1-m>
+      <z1-m>0.011381</z1-m>
+      <x2-m>0.247611</x2-m>
+      <y2-m>-0.175000</y2-m>
+      <z2-m>0.008460</z2-m>
+    </axis>
+  </animation>
+
+  <animation>
+    <type>rotate</type>
+    <object-name>ELEVON_R</object-name>
+    <property>fdm/jsbsim/fcs/elevon-right-pos-rad</property>
+    <factor>57.29577951308232</factor>
+    <axis>
+      <x1-m>0.247611</x1-m>
+      <y1-m>0.175000</y1-m>
+      <z1-m>0.008460</z1-m>
+      <x2-m>0.420892</x2-m>
+      <y2-m>0.665000</y2-m>
+      <z2-m>0.011381</z2-m>
+    </axis>
+  </animation>
+
+  <!--
+    Pusher prop: 2 blades + hub + spinner, O228.6 mm, disc plane at x = 0.305 m
+    (params cad x_prop_mm).  <spin> is a rate animation (deg/s per unit of the
+    property); -1 is a visually pleasing rate like the c172p prop, not the
+    physical 6 deg/s per rpm (which aliases at 60 fps).
+  -->
+  <animation>
+    <type>spin</type>
+    <object-name>PROP</object-name>
+    <property>engines/engine[0]/rpm</property>
+    <factor>-1.0</factor>
+    <center>
+      <x-m>0.305</x-m>
+      <y-m>0.0</y-m>
+      <z-m>0.0</z-m>
+    </center>
+    <axis>
+      <x>1.0</x>
+      <y>0.0</y>
+      <z>0.0</z>
+    </axis>
+  </animation>
+
+</PropertyList>

@@ -1,0 +1,467 @@
+{
+  "metadata": {
+    "solver": "AeroSandbox 4.2.10 VortexLatticeMethod",
+    "velocity_ms": 13.0,
+    "alpha_deg": 4.0,
+    "beta_step_deg": 2.0,
+    "derivative_method": "Central difference over beta = -2/+2 deg at alpha = 4 deg: (C(+2) - C(-2)) / 4 [1/deg].",
+    "reference": "xyz_ref = (cad.x_cg_target_mm, 0, 0); s_ref = main-wing area, b_ref = span, c_ref = MAC.",
+    "sign_convention": "AeroSandbox body axes: x forward, y starboard, z down. Cn > 0 = nose-right, CY > 0 = side force to starboard, Cl > 0 = roll-right (AeroSandbox docstrings). beta > 0 in AeroSandbox gives a freestream with a -y (geometry) component, i.e. relative wind from starboard; the fin test below gives CY < 0 and Cn > 0 for beta > 0. Positive Cn_beta is therefore weathercock-stable and negative Cl_beta is dihedral-stable.",
+    "wake": "Lateral derivatives use the AeroSandbox default wake (align_trailing_vortices_with_wind=False, rigid wake along body x). The aligned wake validated for the longitudinal alpha sweep is unusable in sideslip: it makes the wing-alone Cl_beta mesh-divergent and is singular for a tip fin. See wake_alignment_audit.",
+    "fin_placement": "Vertical NACA0008 fins, root LE at the wing-tip LE x, root z=0, extending +z, at y = +-(semispan + 2.0 mm). The 2 mm outboard gap is a numerical separation: at exactly y = semispan the VLM wing-tip wake (shed at the 3/4-chord bound vortex) lies on the fin root chord and the coupled solution is mesh-dependent (see numerical_treatment_audit).",
+    "airfoils": {
+      "main": "s5010 (analysis/airfoils/s5010.dat)",
+      "fin": "naca0008"
+    },
+    "mesh": {
+      "spanwise_panels_per_section": 24,
+      "chordwise_panels": 10
+    }
+  },
+  "geometry": {
+    "span_m": 1.4,
+    "c_root_m": 0.2476,
+    "c_tip_m": 0.1238,
+    "taper": 0.5,
+    "sweep_le_deg": 26.0,
+    "washout_deg": 8.0,
+    "S_m2": 0.25997999999999993,
+    "MAC_m": 0.19257777777777774,
+    "x_tip_le_m": 0.34141281199610296,
+    "x_cg_m": 0.19069999999999998,
+    "fin": {
+      "airfoil": "naca0008",
+      "root_chord_m": 0.11,
+      "tip_chord_m": 0.06,
+      "height_m": 0.12,
+      "sweep_le_deg": 30.0,
+      "cant_deg": 0.0,
+      "y_gap_m": 0.002
+    }
+  },
+  "targets": {
+    "Cn_beta_min_per_deg": 0.0007,
+    "Cl_beta_max_per_deg": 0.0,
+    "pb_over_2V_at_15deg_min": 0.07
+  },
+  "wing_alone": {
+    "beta_minus_deg": -2.0,
+    "beta_plus_deg": 2.0,
+    "coeff_beta_minus": {
+      "CL": 0.09525339737487205,
+      "CD": 0.0020905260001813798,
+      "CY": -1.044947118024059e-05,
+      "Cl": -0.0002572602878238718,
+      "Cm": 0.043423850161069026,
+      "Cn": -3.7886691579284646e-05
+    },
+    "coeff_beta_plus": {
+      "CL": 0.09525339737487185,
+      "CD": 0.0020905260001813533,
+      "CY": 1.0449471180239298e-05,
+      "Cl": 0.0002572602878238822,
+      "Cm": 0.043423850161068984,
+      "Cn": 3.788669157928505e-05
+    },
+    "derivatives_per_deg": {
+      "CY": 5.224735590119972e-06,
+      "Cl": 0.00012863014391193848,
+      "Cn": 1.8943345789642425e-05
+    },
+    "CL_mean": 0.09525339737487196
+  },
+  "fin_scale_study": [
+    {
+      "fin_scale": 0.8,
+      "fin_height_m": 0.096,
+      "fin_root_chord_m": 0.11,
+      "fin_tip_chord_m": 0.06,
+      "fin_area_two_fins_m2": 0.016319999999999998,
+      "derivatives_per_deg": {
+        "Cn_beta": 0.0002761377992902274,
+        "Cl_beta": -0.0003811374284208598,
+        "CY_beta": -0.001957149002408286
+      },
+      "derivatives_per_rad": {
+        "Cn_beta": 0.01582153046336065,
+        "Cl_beta": -0.02183756606298478,
+        "CY_beta": -0.11213637771623418
+      },
+      "coeff_at_beta_minus_2deg": {
+        "CL": 0.09404480602416383,
+        "CD": 0.0021334720315886197,
+        "CY": 0.003914298004816573,
+        "Cl": 0.0007622748568417201,
+        "Cm": 0.04426092116474909,
+        "Cn": -0.0005522755985804548
+      },
+      "coeff_at_beta_plus_2deg": {
+        "CL": 0.09404480602416379,
+        "CD": 0.0021334720315886093,
+        "CY": -0.003914298004816571,
+        "Cl": -0.0007622748568417192,
+        "Cm": 0.04426092116474909,
+        "Cn": 0.0005522755985804547
+      },
+      "CL_mean": 0.09404480602416382
+    },
+    {
+      "fin_scale": 1.0,
+      "fin_height_m": 0.12,
+      "fin_root_chord_m": 0.11,
+      "fin_tip_chord_m": 0.06,
+      "fin_area_two_fins_m2": 0.020399999999999998,
+      "derivatives_per_deg": {
+        "Cn_beta": 0.0004205548599907526,
+        "Cl_beta": -0.0005405200388538181,
+        "CY_beta": -0.0028914950991246295
+      },
+      "derivatives_per_rad": {
+        "Cn_beta": 0.024096018531185367,
+        "Cl_beta": -0.030969516968571052,
+        "CY_beta": -0.1656704656626029
+      },
+      "coeff_at_beta_minus_2deg": {
+        "CL": 0.09389043946928366,
+        "CD": 0.0021548991316987054,
+        "CY": 0.005782990198249258,
+        "Cl": 0.0010810400777076371,
+        "Cm": 0.044340706720794466,
+        "Cn": -0.0008411097199815052
+      },
+      "coeff_at_beta_plus_2deg": {
+        "CL": 0.0938904394692836,
+        "CD": 0.0021548991316986984,
+        "CY": -0.005782990198249259,
+        "Cl": -0.0010810400777076354,
+        "Cm": 0.04434070672079451,
+        "Cn": 0.0008411097199815051
+      },
+      "CL_mean": 0.09389043946928363
+    },
+    {
+      "fin_scale": 1.25,
+      "fin_height_m": 0.15,
+      "fin_root_chord_m": 0.11,
+      "fin_tip_chord_m": 0.06,
+      "fin_area_two_fins_m2": 0.0255,
+      "derivatives_per_deg": {
+        "Cn_beta": 0.0006326351299271974,
+        "Cl_beta": -0.0007322032891562793,
+        "CY_beta": -0.004169933673023983
+      },
+      "derivatives_per_rad": {
+        "Cn_beta": 0.03624732291653889,
+        "Cl_beta": -0.041952158214251835,
+        "CY_beta": -0.2389196003137596
+      },
+      "coeff_at_beta_minus_2deg": {
+        "CL": 0.0938012034888801,
+        "CD": 0.0021801774422745565,
+        "CY": 0.00833986734604796,
+        "Cl": 0.0014644065783125672,
+        "Cm": 0.044354800497909144,
+        "Cn": -0.001265270259854394
+      },
+      "coeff_at_beta_plus_2deg": {
+        "CL": 0.09380120348888013,
+        "CD": 0.002180177442274556,
+        "CY": -0.00833986734604797,
+        "Cl": -0.00146440657831255,
+        "Cm": 0.04435480049790917,
+        "Cn": 0.0012652702598543956
+      },
+      "CL_mean": 0.09380120348888012
+    },
+    {
+      "fin_scale": 1.5,
+      "fin_height_m": 0.18,
+      "fin_root_chord_m": 0.11,
+      "fin_tip_chord_m": 0.06,
+      "fin_area_two_fins_m2": 0.030599999999999995,
+      "derivatives_per_deg": {
+        "Cn_beta": 0.0008771435710758349,
+        "Cl_beta": -0.0009304773148894896,
+        "CY_beta": -0.005543562066828338
+      },
+      "derivatives_per_rad": {
+        "Cn_beta": 0.05025662464967869,
+        "Cl_beta": -0.05331242307583307,
+        "CY_beta": -0.3176227098980834
+      },
+      "coeff_at_beta_minus_2deg": {
+        "CL": 0.09381248007342545,
+        "CD": 0.002202141636419069,
+        "CY": 0.011087124133656662,
+        "Cl": 0.0018609546297789887,
+        "Cm": 0.04425573115225299,
+        "Cn": -0.0017542871421516704
+      },
+      "coeff_at_beta_plus_2deg": {
+        "CL": 0.09381248007342531,
+        "CD": 0.002202141636419061,
+        "CY": -0.011087124133656688,
+        "Cl": -0.0018609546297789694,
+        "Cm": 0.04425573115225296,
+        "Cn": 0.0017542871421516691
+      },
+      "CL_mean": 0.09381248007342538
+    }
+  ],
+  "sign_convention_check": {
+    "wing_alone_Cn_beta_per_deg": 1.8943345789642425e-05,
+    "fin_scale_1p0_Cn_beta_per_deg": 0.0004205548599907526,
+    "fins_add_weathercock_stability": true,
+    "dihedral_10deg_Cl_beta_per_deg": -0.0024002028956714135,
+    "dihedral_10deg_note": "The same planform with +10 deg dihedral must roll away from the sideslip (Cl_beta < 0). This confirms the asb Cl sign is the usual one, so Cl_beta < 0 is the stable target.",
+    "dihedral_10deg_check_pass": true
+  },
+  "wake_alignment_audit": {
+    "note": "align_trailing_vortices_with_wind=True is the validated setting for the longitudinal alpha sweep. It is NOT usable for sideslip derivatives: the skewed wake sheet makes the wing-alone lateral derivatives mesh-divergent and the tip-fin configuration singular. Numbers below are for audit only and are not used.",
+    "wing_alone": [
+      {
+        "spanwise": 12,
+        "chordwise": 6,
+        "Cn_beta_per_deg": 0.00011694584985271306,
+        "Cl_beta_per_deg": 0.0013632685718327894,
+        "CY_beta_per_deg": -0.00010737396649756857,
+        "CL_mean": 0.10077471058387033
+      },
+      {
+        "spanwise": 24,
+        "chordwise": 10,
+        "Cn_beta_per_deg": 0.00020753214574562094,
+        "Cl_beta_per_deg": 0.002484577704468968,
+        "CY_beta_per_deg": -0.00020941648804533112,
+        "CL_mean": 0.09701339409208856
+      },
+      {
+        "spanwise": 32,
+        "chordwise": 12,
+        "Cn_beta_per_deg": 0.0002596250722697297,
+        "Cl_beta_per_deg": 0.003103043620777292,
+        "CY_beta_per_deg": -0.0002719027356075111,
+        "CL_mean": 0.09600069582302727
+      }
+    ],
+    "fin_scale_1": [
+      {
+        "spanwise": 12,
+        "chordwise": 6,
+        "Cn_beta_per_deg": 0.00019524677796123576,
+        "Cl_beta_per_deg": 0.000798103904790709,
+        "CY_beta_per_deg": -0.0026968876917931187,
+        "CL_mean": 0.09883907384598525
+      },
+      {
+        "spanwise": 24,
+        "chordwise": 10,
+        "Cn_beta_per_deg": 0.0006594995868723203,
+        "Cl_beta_per_deg": 0.0019708851173150213,
+        "CY_beta_per_deg": -0.0035756451833594406,
+        "CL_mean": 0.0951583908292589
+      }
+    ],
+    "fin_scale_1_beta0_CL": 15.503145431584013,
+    "fin_scale_1_beta0_CL_align_false": 0.09389085759964014,
+    "fin_scale_1_beta0_physical": false
+  },
+  "numerical_treatment_audit": {
+    "note": "Fin scale 1.0, rigid wake. Exact tip placement (gap 0) is mesh-erratic; the 2 mm gap is the primary configuration. The mesh check is run at gap 2 mm.",
+    "gap_sensitivity_mm": [
+      {
+        "y_gap_mm": 0.0,
+        "Cn_beta_per_deg": 0.0004895282937859319,
+        "Cl_beta_per_deg": -0.0004459345632636888,
+        "CY_beta_per_deg": -0.0033446881286525194,
+        "CL_mean": 0.09373537757498873
+      },
+      {
+        "y_gap_mm": 2.0,
+        "Cn_beta_per_deg": 0.0004205548599907526,
+        "Cl_beta_per_deg": -0.0005405200388538181,
+        "CY_beta_per_deg": -0.0028914950991246295,
+        "CL_mean": 0.09389043946928363
+      },
+      {
+        "y_gap_mm": 5.0,
+        "Cn_beta_per_deg": 0.0004083234798313405,
+        "Cl_beta_per_deg": -0.0004548281561013121,
+        "CY_beta_per_deg": -0.0027891209462712592,
+        "CL_mean": 0.0940313848532714
+      },
+      {
+        "y_gap_mm": 10.0,
+        "Cn_beta_per_deg": 0.0003985830815070812,
+        "Cl_beta_per_deg": -0.0003620218593625384,
+        "CY_beta_per_deg": -0.002700067980204891,
+        "CL_mean": 0.09441502143568166
+      }
+    ],
+    "mesh_sensitivity_gap_2mm": [
+      {
+        "spanwise": 12,
+        "chordwise": 6,
+        "Cn_beta_per_deg": 0.00043900749613501186,
+        "Cl_beta_per_deg": -0.0004988538069226999,
+        "CY_beta_per_deg": -0.0030002200193845444,
+        "CL_mean": 0.09815002026092232
+      },
+      {
+        "spanwise": 16,
+        "chordwise": 8,
+        "Cn_beta_per_deg": 0.0004298638369701034,
+        "Cl_beta_per_deg": -0.0005216286417699117,
+        "CY_beta_per_deg": -0.0029433326429262377,
+        "CL_mean": 0.09537667423747556
+      },
+      {
+        "spanwise": 24,
+        "chordwise": 10,
+        "Cn_beta_per_deg": 0.0004205548599907526,
+        "Cl_beta_per_deg": -0.0005405200388538181,
+        "CY_beta_per_deg": -0.0028914950991246295,
+        "CL_mean": 0.09389043946928363
+      },
+      {
+        "spanwise": 32,
+        "chordwise": 12,
+        "Cn_beta_per_deg": 0.00041679153145195505,
+        "Cl_beta_per_deg": -0.0005488218068845966,
+        "CY_beta_per_deg": -0.0028708804899616244,
+        "CL_mean": 0.09290673804398765
+      },
+      {
+        "spanwise": 36,
+        "chordwise": 12,
+        "Cn_beta_per_deg": 0.00041498857893996366,
+        "Cl_beta_per_deg": -0.0005525156667385291,
+        "CY_beta_per_deg": -0.002863086186339997,
+        "CL_mean": 0.09295759702352341
+      }
+    ],
+    "mesh_sensitivity_gap_0mm": [
+      {
+        "spanwise": 12,
+        "chordwise": 6,
+        "Cn_beta_per_deg": 0.0004743041063831726,
+        "Cl_beta_per_deg": -0.000532465135836233,
+        "CY_beta_per_deg": -0.0032012726877923654,
+        "CL_mean": 0.09888146716624457
+      },
+      {
+        "spanwise": 24,
+        "chordwise": 10,
+        "Cn_beta_per_deg": 0.0004895282937859319,
+        "Cl_beta_per_deg": -0.0004459345632636888,
+        "CY_beta_per_deg": -0.0033446881286525194,
+        "CL_mean": 0.09373537757498873
+      },
+      {
+        "spanwise": 36,
+        "chordwise": 12,
+        "Cn_beta_per_deg": 0.0008646042628426729,
+        "Cl_beta_per_deg": 0.00028076745520476593,
+        "CY_beta_per_deg": -0.005013034702233728,
+        "CL_mean": 0.08967406873752978
+      }
+    ]
+  },
+  "cl_alpha": {
+    "note": "Wing-alone CL_alpha with the aligned wake is the validated longitudinal value and is used for Cl_p. The full-airplane rigid-wake value is reported for reference (the fins are vertical and contribute almost no lift).",
+    "wing_alone_aligned_wake": {
+      "alpha_deg": [
+        -2.0,
+        0.0,
+        2.0,
+        4.0,
+        6.0
+      ],
+      "CL": [
+        -0.3801176562026788,
+        -0.2207101317074079,
+        -0.06037186834450641,
+        0.09802415683022504,
+        0.2543973548279228
+      ],
+      "CL_alpha_per_rad": 4.548609692940603
+    },
+    "wing_alone_rigid_wake": {
+      "alpha_deg": [
+        -2.0,
+        0.0,
+        2.0,
+        4.0,
+        6.0
+      ],
+      "CL": [
+        -0.3780841805504554,
+        -0.2207101317074079,
+        -0.06275067342235606,
+        0.095379200341685,
+        0.25326325851347375
+      ],
+      "CL_alpha_per_rad": 4.52288360025172
+    },
+    "wing_plus_fins_rigid_wake": {
+      "alpha_deg": [
+        -2.0,
+        0.0,
+        2.0,
+        4.0,
+        6.0
+      ],
+      "CL": [
+        -0.3872958327945774,
+        -0.22765574014935253,
+        -0.06712800596279724,
+        0.09389085759964014,
+        0.2549992551458534
+      ],
+      "CL_alpha_per_rad": 4.601242922487476
+    },
+    "used_for_Cl_p_per_rad": 4.548609692940603
+  },
+  "roll_authority": {
+    "elevon": {
+      "y_start_frac": 0.25,
+      "y_end_frac": 0.95,
+      "chord_frac": 0.25,
+      "y_start_m": 0.175,
+      "y_end_m": 0.6649999999999999
+    },
+    "theta_f_rad": 2.0943951023931957,
+    "tau": 0.6089977810442292,
+    "cl_alpha_2d_per_rad": 5.654866776461628,
+    "CL_alpha_vlm_per_rad": 4.548609692940603,
+    "taper_ratio": 0.5,
+    "chord_gradient_k": -0.17685714285714285,
+    "integral_c_y_dy_m3": 0.03393533383333333,
+    "Cl_delta_a_per_rad": 0.6421732848393849,
+    "Cl_delta_a_per_deg": 0.01120803818879465,
+    "Cl_p_per_rad": -0.6317513462417504,
+    "roll_performance": [
+      {
+        "delta_a_deg": 10.0,
+        "Cl_roll": 0.1120803818879465,
+        "pb_over_2V": 0.17741217736171952
+      },
+      {
+        "delta_a_deg": 15.0,
+        "Cl_roll": 0.16812057283191975,
+        "pb_over_2V": 0.26611826604257927
+      }
+    ],
+    "target_pb_over_2V_at_15deg": 0.07,
+    "meets_target_at_15deg": true
+  },
+  "recommendation": {
+    "criterion": "Cn_beta >= 0.0007 /deg",
+    "smallest_fin_scale_meeting": 1.5,
+    "recommended_Cn_beta_per_deg": 0.0008771435710758349,
+    "largest_tested_scale": 1.5,
+    "largest_tested_Cn_beta_per_deg": 0.0008771435710758349,
+    "note": "Smallest tested fin height scale with Cn_beta above the target."
+  },
+  "runtime_s": 177.0457706451416
+}
