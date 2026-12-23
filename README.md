@@ -1,5 +1,10 @@
 # FW-1: 3D-printable flying wing
 
+[![FW-1: CAD model, exploded view and simulated flight](docs/video/fw1.webp)](docs/video/fw1.mp4)
+
+*CAD model, exploded view and a JSBSim flight, 27 s, no sound. Click for the
+[full video](docs/video/fw1.mp4).*
+
 A 1.4 m swept flying wing with a single pusher motor, designed from scratch:
 sizing, airfoil, stability, a parametric FreeCAD model you can 3D print, and a
 flight model that runs in JSBSim and FlightGear.
@@ -33,11 +38,6 @@ alone; the targets and the limits are mine.
 **Status: designed and simulated, not built yet.** I have not printed or flown
 it, so every number below comes from a script in this repo, not from a
 measurement.
-
-[![FW-1: CAD model, exploded view and simulated flight](docs/video/fw1.webp)](docs/video/fw1.mp4)
-
-*CAD model, exploded view and a JSBSim flight, 27 s, no sound. Click for the
-[full video](docs/video/fw1.mp4).*
 
 ## Numbers
 
