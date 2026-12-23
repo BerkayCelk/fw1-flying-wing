@@ -4,6 +4,19 @@ A 1.4 m swept flying wing with a single pusher motor, designed from scratch:
 sizing, airfoil, stability, a parametric FreeCAD model you can 3D print, and a
 flight model that runs in JSBSim and FlightGear.
 
+I'm a mechanical engineering student, and I wanted one project where I could
+follow the whole chain myself: pick a target speed, choose an airfoil, find a
+trim point, prove the static margin, build the CAD, and check the result in a
+flight simulator before printing anything. A flying wing is a good test case:
+one wing, two elevons, no tail, so every decision shows up in the CG and the
+trim.
+
+The repo has about 14,500 lines of Python for the sizing sweeps, XFOIL runs,
+CAD and flight model, in a long loop of small experiments. I used Claude Code
+as a coding assistant to write and run those scripts faster than I could
+alone. I set the targets and accepted the results; every choice is logged in
+[`docs/DECISIONS.md`](docs/DECISIONS.md).
+
 **Status: designed and simulated, not built yet.** I have not printed or flown
 it, so every number below comes from a script in this repo, not from a
 measurement.
