@@ -14,8 +14,7 @@ trim.
 The repo has about 14,500 lines of Python for the sizing sweeps, XFOIL runs,
 CAD and flight model, in a long loop of small experiments. I used Claude Code
 as a coding assistant to write and run those scripts faster than I could
-alone. I set the targets and accepted the results; every choice is logged in
-[`docs/DECISIONS.md`](docs/DECISIONS.md).
+alone; the targets and the limits are mine.
 
 **Status: designed and simulated, not built yet.** I have not printed or flown
 it, so every number below comes from a script in this repo, not from a
